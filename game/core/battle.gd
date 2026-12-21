@@ -43,7 +43,7 @@ func reset(intro=true):
 		p.append({"id":i,"bio":bio,"book":R.catalog(i),"hp":bio.health,"energy":60.0,
 			"x":560.0+800*i,"y":0.0,"dx":0.0,"dy":0.0,"face":1-2*i,"state":"idle","age":0,
 			"move":"","cd":{},"buff":0,"immune":0,"lock":0,"hit":false,"combo":0,"total":0,
-			"keys":0,"queue":"","ttl":0,"flash":0,"guard":false,"notice":"","notice_time":0,"air_used":false})
+			"keys":0,"queue":"","ttl":0,"flash":0,"guard":false,"notice":"","notice_time":0,"air_used":false,"fall":"","low_guard":false})
 
 func set_state(f,s):
 	if f.state!=s:
@@ -74,6 +74,8 @@ func step(keys):
 		for k in range(f.bio.moves.size()-1,-1,-1):
 			if fresh & (ATTACK<<k):
 				f.queue=f.bio.moves[k]
+				if f.keys&DOWN and f.y==0 and f.dy==0:
+					f.queue=R.LOW_INPUT.get(f.queue,f.queue)
 				f.ttl=INPUT_WINDOW
 				break
 		if fresh & UP:
@@ -96,6 +98,7 @@ func step(keys):
 		var m=f.book[f.move]
 		if f.age<m.start or f.age>=m.start+m.active:
 			continue
+		if f.move=="patience":continue
 		if m.speed>0:
 			shots.append({"id":f.id,"move":f.move,"x":f.x+f.face*150,"y":m.high,"face":f.face,"dist":150.0})
 			f.hit=true
@@ -176,6 +179,7 @@ func process_fighter(f,other):
 		f.face=1 if other.x>f.x else -1
 	var axis=int(bool(f.keys&RIGHT))-int(bool(f.keys&LEFT))
 	f.guard=bool(f.keys&GUARD) and f.y==0
+	f.low_guard=f.guard and bool(f.keys&DOWN)
 	if f.guard:
 		set_state(f,"guard")
 		return
@@ -229,11 +233,22 @@ func separate():
 		a.x=clampf(a.x-diff/2,MIN_X,MAX_X-208)
 		b.x=minf(MAX_X,a.x+208)
 
+func counter_ready(f):
+	if f.move!="patience" or f.state!="attack":return false
+	var m=f.book.patience
+	return f.age>=m.start and f.age<m.start+m.active
+
+func low_profile(f):
+	if f.state in ["low","land"]:return true
+	if f.state in ["block","guard"]:return f.low_guard
+	if f.state!="attack":return false
+	return f.move in R.SWEEPS or (f.move=="upper" and f.age<f.book.upper.start-3)
+
 func hurt_box(f):
 	if f.state in ["caught","down","ko"]:
 		return Rect2()
 	var w=82+f.id*20
-	var high=f.bio.height*(0.59 if f.state in ["low","land"] else 0.96)
+	var high=f.bio.height*(0.59 if low_profile(f) else 0.96)
 	if f.y>0: high*=0.68 if f.y>300 else 0.85
 	return Rect2(f.x-w,-f.y-high,w*2,high)
 
@@ -243,7 +258,11 @@ func attack_box(f):
 	var m=f.book[f.move]
 	if f.age<m.start or f.age>=m.start+m.active or m.speed or not m.reach:
 		return Rect2()
-	return Rect2(f.x if f.face==1 else f.x-m.reach,-f.y-m.high-55,m.reach,110)
+	var x=f.x if f.face==1 else f.x-m.reach
+	if f.move=="upper":
+		var rise=clampf((f.age-m.start)/float(m.active-1),0,1)
+		return Rect2(x,-f.y-m.high-80-135*rise,m.reach,251)
+	return Rect2(x,-f.y-m.high-55,m.reach,110)
 
 func shot_box(s):
 	return Rect2(s.x-39,-s.y-39,78,78)
@@ -255,7 +274,21 @@ func resolve(a,b,key,dir,released=false):
 	var m=a.book[key]
 	if not released and b.state=="capture":
 		cancel_capture()
-	if not released and b.state in ["guard","block"] and b.face==-dir:
+	if counter_ready(b) and key in R.COUNTERABLE and b.face==-dir:
+		# Se frena el golpe recibido y el hombrazo debe conectar con su propia caja.
+		a.move=""
+		a.queue=""
+		a.dx=0.0
+		a.dy=0.0
+		a.lock=b.book.shoulder.start+3
+		set_state(a,"recoil")
+		start(b,"shoulder")
+		b.notice="¡BASTA!"
+		b.notice_time=35
+		stop=7
+		event("counter",b.x-dir*105,370,b.id)
+		return
+	if not released and b.state in ["guard","block"] and b.face==-dir and (key not in R.SWEEPS or b.low_guard):
 		b.lock=9 if m.damage<80 else 14
 		b.dx=dir*6
 		set_state(b,"block")
@@ -284,7 +317,7 @@ func resolve(a,b,key,dir,released=false):
 	var damage=roundi(m.damage*scale*(R.POWER if a.id==0 and a.buff else 1.0)*(R.ARMOR[b.id] if b.buff else 1.0))
 	b.hp=maxi(0,b.hp-damage)
 	a.total+=damage
-	a.energy=minf(100,a.energy+(8 if m.cost==0 else 0))
+	a.energy=minf(100,a.energy+(8 if m.cost==0 and key!="shoulder" else 0))
 	b.energy=minf(100,b.energy+damage*0.085)
 	b.move=""
 	b.queue=""
@@ -300,12 +333,22 @@ func resolve(a,b,key,dir,released=false):
 	elif break_error or b.state!="error":
 		set_state(b,"hurt")
 		b.lock=m.stun
-		if key in ["kick","ball"] or b.y>0:
+		if key in R.SWEEPS or key in ["upper","shoulder","kick","ball"] or b.y>0:
 			set_state(b,"down")
+			b.fall=key
 			b.dy=14.0
 			b.lock=44
+			if key in R.SWEEPS:
+				b.dy=6.5
+				b.lock=m.stun
+			elif key=="upper":
+				# El gancho lanza al rival sin sacarlo por el borde superior.
+				b.dy=sqrt(2.24*maxf(0,318-b.y))
+				b.lock=ceili(b.dy/1.12)+38
+			elif b.y>290:
+				b.dy=3.0
 	b.age=0
-	event(key if key in ["error","ball"] else "heavy" if m.damage>=85 else "hit",b.x-dir*70,clampf(a.y+m.high,b.y+65,b.y+470),a.id)
+	event(key if key in ["error","ball","upper","shoulder","sweep","reap"] else "heavy" if m.damage>=85 else "hit",b.x-dir*70,clampf(a.y+m.high,b.y+65,b.y+470),a.id)
 	stop=8 if m.damage>=85 else 5
 
 func capture_tick():
@@ -375,6 +418,8 @@ func finish():
 		f.guard=false
 		f.hit=false
 		f.air_used=false
+		f.fall=""
+		f.low_guard=false
 		f.keys=0
 		f.ttl=0
 		f.queue=""

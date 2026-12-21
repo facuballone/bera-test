@@ -14,13 +14,13 @@ Godot 4.5.1 estándar, GDScript, renderizador Compatibility y ventana inicial de
 | ui/poses.gd | Selección de dibujo por estado, anclas y escalas |
 | ui/ring.gd | Dibujos de combatientes, partículas, esfera, destellos y cajas de inspección |
 | ui/hud.gd e ink.gd | Marcador, menús, mapa de controles y primitivas visuales |
-| stages/training.gd y mat.gdshader | Práctica, con escala completa del zoom |
+| stages/training.gd y mat.gdshader | Práctica, con cámara fija |
 | stages/ranelagh.gd, ranelagh.png y sunset.gdshader | Paso a nivel ilustrado, hojas, luz y profundidad |
 | tests | Regresiones de lógica, entradas, partidas, capturas y rendimiento |
 
 Battle.step recibe dos máscaras y devuelve el estado observable en p, shots, cage y events. El motor no lee el teclado ni consume el tiempo de renderizado. Los impactos simultáneos se recogen antes de aplicar daño. La simulación conserva distancias en unidades de pantalla y alturas positivas sobre el suelo. El render invierte Y. La fase de presentación consume eventos sin decidir el resultado.
 
-Para otro escenario, ampliar STAGES en main.gd y los botones del menú. Cada fondo implementa change() para el contraste y frame(zoom, tick, x1, x2) para la cámara. El índice 0 es Ranelagh y el 1 es Práctica. El selector en pausa permite previsualizar y volver al escenario anterior. Mantener los límites en el simulador. Para nuevos luchadores, separar identidad de personaje e índice de jugador antes de crecer la plantilla. Hoy hay dos puestos fijos, algunos gestos y habilidades dependen del id y la selección cambia quién maneja cada lado. El catálogo permite editar tiempos sin cambiar el render. Una mecánica nueva requiere código. El audio queda para otra etapa.
+Para otro escenario, ampliar STAGES en main.gd y los botones del menú. Cada fondo implementa change() para el contraste y frame(tick) para la animación del fondo. El índice 0 es Ranelagh y el 1 es Práctica. El selector en pausa permite previsualizar y volver al escenario anterior. Mantener los límites en el simulador. Para nuevos luchadores, separar identidad de personaje e índice de jugador antes de crecer la plantilla. Hoy hay dos puestos fijos, algunos gestos y habilidades dependen del id y la selección cambia quién maneja cada lado. El catálogo permite editar tiempos sin cambiar el render. Una mecánica nueva requiere código. El audio queda para otra etapa.
 
 ## Herramientas locales
 
@@ -28,13 +28,16 @@ El editor y la plantilla release de x86_64 se extrajeron de la [versión oficial
 
 ```powershell
 $g = ".\tools\Godot_v4.5.1-stable_win64_console.exe"
-& $g --path game --headless --import
+& $g --path game --headless --import --frame-delay 1000
 & $g --path game --headless --script res://tests/suite.gd -- --long
 & $g --path game --headless --script res://tests/suite.gd -- --long --baseline
+& $g --path game --headless --script res://tests/low.gd
 & $g --path game --headless --script res://tests/input.gd
 & $g --path game --headless --script res://tests/matches.gd
 & $g --path game --script res://tests/photos.gd
 & $g --path game --disable-vsync --script res://tests/perf.gd
 ```
+
+En dos importaciones limpias sin interfaz, el editor de Windows 4.5.1 terminó con señal 11 después de procesar los 107 recursos. Se incorporó un margen de cierre con `--frame-delay 1000` solo al paso de importación. No modifica los tiempos del juego. Ver [opciones del ejecutable](https://docs.godotengine.org/en/4.5/tutorials/editor/command_line_tutorial.html) y [un incidente similar del editor](https://github.com/godotengine/godot/issues/111048).
 
 El preset incrusta el paquete en el EXE. Conservar licencias de Godot, componentes y Barlow. Las carpetas characters, capturas y tools viven fuera del proyecto exportado.

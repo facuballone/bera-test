@@ -1,0 +1,12 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+404 boost=false break=false vs guard damage=129
+404 boost=false break=true vs guard damage=68
+404 boost=true break=false vs guard damage=160
+404 boost=true break=true vs guard damage=85
+chain boost=false hits=4 dmg=232
+chain boost=true hits=4 dmg=291
+difficulty=0 Facu wins=56/120 longest=2 captures=379 starts={ "kick": 1936, "drink": 255, "error": 186, "snap": 795, "jab": 1595, "ray": 697, "ball": 542, "reap": 784, "sweep": 779, "upper": 738, "cross": 746, "boost": 253, "patience": 86, "shoulder": 77, "air": 10 }
+difficulty=1 Facu wins=47/120 longest=5 captures=297 starts={ "ray": 771, "ball": 531, "reap": 631, "kick": 1833, "cross": 1007, "sweep": 516, "jab": 1051, "snap": 1192, "error": 321, "drink": 259, "air": 1042, "upper": 839, "patience": 178, "shoulder": 154, "boost": 271 }
+difficulty=2 Facu wins=62/120 longest=5 captures=320 starts={ "ray": 957, "ball": 623, "cross": 1058, "kick": 2123, "error": 241, "reap": 367, "jab": 726, "snap": 1186, "air": 1528, "upper": 1092, "sweep": 327, "drink": 322, "boost": 338, "patience": 246, "shoulder": 206 }
+Checks=421 failures=0

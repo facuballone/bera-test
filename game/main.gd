@@ -9,6 +9,7 @@ var old_stage=0
 var stages=[]
 var stage
 var arena_view=Ring.new()
+var score=preload("res://ui/hud.gd").new()
 var input=Controls.new()
 var cpu=Brain.new()
 var game=B.new()
@@ -29,6 +30,10 @@ func _ready():
 		stages.append(background)
 		add_child(background)
 	select_stage(0)
+	# Los saltos pasan delante de las barras sin mover la cámara.
+	score.z_index=-2
+	add_child(score)
+	score.draw.connect(draw_score)
 	arena_view.z_index=-1
 	add_child(arena_view)
 	repaint()
@@ -45,12 +50,14 @@ func pause_match():
 	old_level=level
 	screen="pause"
 
+func draw_score():
+	if screen=="play" and arena_view.focus<0 and not help:
+		score.bars(game,mode)
+
 func repaint():
-	var altitude=maxf(game.p[0].y,game.p[1].y) if screen!="menu" and arena_view.focus<0 else 0.0
-	var z=1.0-.15*smoothstep(0,325,altitude)
-	stage.frame(z,game.tick,game.p[0].x,game.p[1].x)
-	arena_view.scale=Vector2.ONE*z
-	arena_view.position=Vector2(960,FLOOR_Y)*(1-z)+Vector2(sin(game.tick*4+arena_view.shake),cos(arena_view.shake*3))*arena_view.shake
+	stage.frame(game.tick)
+	score.queue_redraw()
+	arena_view.position=Vector2(sin(game.tick*4+arena_view.shake),cos(arena_view.shake*3))*arena_view.shake
 	arena_view.queue_redraw()
 	queue_redraw()
 
@@ -58,7 +65,7 @@ func start_match():
 	screen="play"
 	game=B.new()
 	cpu=Brain.new()
-	trail=[1.0,1.0]
+	score.trail=[1.0,1.0]
 	frozen=false
 	arena_view.fx.clear()
 	arena_view.shake=0
@@ -110,10 +117,12 @@ func command(k):
 		arena_view.chosen=0
 	elif arena_view.focus>=0:
 		match k:
-			KEY_UP,KEY_DOWN:arena_view.focus=1-arena_view.focus
+			KEY_UP,KEY_DOWN:
+				arena_view.focus=1-arena_view.focus
+				arena_view.chosen%=arena_view.count_poses()
 			KEY_LEFT,KEY_RIGHT:
 				preview=false
-				arena_view.chosen=posmod(arena_view.chosen+(1 if k==KEY_RIGHT else -1),42)
+				arena_view.chosen=posmod(arena_view.chosen+(1 if k==KEY_RIGHT else -1),arena_view.count_poses())
 			KEY_SPACE:preview=not preview
 			KEY_MINUS,KEY_KP_SUBTRACT:arena_view.zoom=maxf(.5,arena_view.zoom-.1)
 			KEY_EQUAL,KEY_PLUS,KEY_KP_ADD:arena_view.zoom=minf(1.4,arena_view.zoom+.1)
@@ -165,7 +174,7 @@ func _physics_process(_delta):
 	if arena_view.focus>=0:
 		pulse+=1
 		if preview and pulse%[24,12,6,3][speed_index]==0:
-			arena_view.chosen=(arena_view.chosen+1)%42
+			arena_view.chosen=(arena_view.chosen+1)%arena_view.count_poses()
 			repaint()
 		return
 	if screen=="play" and not frozen and game.phase!="match":
@@ -179,14 +188,13 @@ func _draw():
 		help_screen()
 	elif arena_view.focus>=0:
 		slab(0,0,1920,86,INK)
-		txt("VISOR   /   "+game.p[arena_view.focus].bio.name+"   /   POSE %02d"%(arena_view.chosen+1)+" DE 42",45,58,44,PAPER,0,TITLE)
+		txt("VISOR   /   "+game.p[arena_view.focus].bio.name+"   /   POSE %02d"%(arena_view.chosen+1)+" DE "+str(arena_view.count_poses()),45,58,44,PAPER,0,TITLE)
 		txt("%.1f×    /    %.1f fps"%[arena_view.zoom,60.0/[24,12,6,3][speed_index]],1870,58,34,GOLD,2)
 		slab(0,980,1920,100,INK)
 		txt("↑ ↓  Luchador     ← →  Pose     Espacio  Reproducir     Tab  Velocidad     + / −  Zoom     F6  Fondo     Esc  Volver",960,1040,32,PAPER,1)
 	elif screen!="play":
 		menu(mode,level,screen=="pause",stage_index)
 	else:
-		bars(game,mode)
 		banner(game)
 		if debug or frozen:
 			slab(527,179,866,76,INK,10)

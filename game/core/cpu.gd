@@ -4,7 +4,7 @@ var rng=RandomNumberGenerator.new()
 var next=0
 var hold=0
 var last=-1
-var plan=0
+const R=preload("res://core/roster.gd")
 
 func _init(value=0):
 	if value:
@@ -38,7 +38,12 @@ func read(game,id,level):
 		return 128 if d<385 else 0
 	if f.state=="attack":
 		return 0
-	var threat=rival.state=="attack" and d<460 and rival.age<rival.book[rival.move].start
+	var threat=rival.state=="attack" and d<460 and rival.age<rival.book[rival.move].start and rival.move!="patience"
+	if id==1 and threat and rival.move in R.COUNTERABLE and d<401 and f.energy>=f.book.patience.cost and not f.cd.get("patience",0):
+		if rival.book[rival.move].start-rival.age>=4 and rng.randf()<[.13,.37,.62][level]:
+			return 2048
+	if rival.y>128 and rival.dy<0 and d<310 and rng.randf()<[.12,.45,.72][level]:
+		return B.DOWN|64
 	for s in game.shots:
 		if s.id!=id and (f.x-s.x)*s.face>0 and absf(s.x-f.x)<555:
 			threat=true
@@ -46,6 +51,7 @@ func read(game,id,level):
 		if d>360 and rng.randf()<0.48:
 			return forward|B.UP
 		hold=B.GUARD
+		if rival.move in R.SWEEPS and rng.randf()<[.36,.68,.93][level]:hold|=B.DOWN
 		next+=8
 		return hold
 	var roll=rng.randf()
@@ -55,6 +61,8 @@ func read(game,id,level):
 		return 1024
 	if d>400 and d<1020 and f.energy>=f.book[f.bio.moves[4]].cost and not f.cd.get(f.bio.moves[4],0) and rng.randf()<0.31:
 		return 512
+	if d<439 and rival.state=="guard" and not rival.low_guard and roll<.68:
+		return B.DOWN|256
 	if d>330 and rival.state!="error":
 		hold=forward
 		if d<630 and roll<0.19:
@@ -70,4 +78,4 @@ func read(game,id,level):
 	if roll<0.13 and rival.state!="error":
 		hold=back if roll<0.06 else B.GUARD
 		return hold
-	return [32,32,64,128,256][rng.randi_range(0,4)]
+	return [32,32,64,128,256,B.DOWN|64,B.DOWN|128,B.DOWN|256][rng.randi_range(0,7)]

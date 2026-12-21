@@ -1,0 +1,8 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Ti
+
+Stage 0 Size (1920, 1080) frames 600 fps 463.641969489267 median ms 2.04 p95 ms 3.099 p99 ms 3.563 max ms 3.938
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070 Ti
+
+Stage 1 Size (1920, 1080) frames 600 fps 543.463985094595 median ms 1.718 p95 ms 2.718 p99 ms 3.475 max ms 4.735

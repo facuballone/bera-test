@@ -1,5 +1,5 @@
 A MANO LIMPIA   /   FACU VS. JOACO
-Versión de prueba 2 · Ranelagh para Windows x64
+Versión de prueba 3 · Barridas y ganchos para Windows x64
 
 Abrí A Mano Limpia.exe. No requiere instalación ni conexión.
 Elegí el modo con izquierda y derecha y la dificultad con arriba y abajo.
@@ -20,7 +20,15 @@ Puños ligero y fuerte          F G         J K           X Y
 Patadas ligera y fuerte        V B         N M           A B
 Rayo o Captura                 Q           U             RB
 Sobrecarga o Trago             E           I             LT
-Error 404 (solo Facu)          R           -             RT
+Error 404 o Paciencia          R           O             RT
+Barrida corta y larga          S + V/B     Abajo + N/M   Abajo + A/B
+Gancho ascendente              S + G       Abajo + K     Abajo + Y
+Guardia baja                   S + Espacio Abajo + Shift Abajo + LB
+
+Las barridas derriban. Saltá o bloqueá abajo para evitarlas. El gancho levanta
+al rival y puede interceptar un salto. La cámara se mantiene fija.
+Paciencia de Joaco cuesta 35. Activala justo antes de un golpe frontal para
+responder con un hombrazo. No detiene barridas ni poderes. En J2 usá la letra O.
 
 Mando 1 comparte J1, mando 2 comparte J2. A confirma y Start pausa.
 En el aire pulsá un ataque para patear. Probá F, V, G, B al conectar de cerca.

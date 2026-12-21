@@ -62,6 +62,5 @@ func _draw():
 			line(x-6,y,x+6,y,c,3)
 			line(x,y-6,x,y+6,c,3)
 
-func frame(z,_tick,_x1,_x2):
-	scale=Vector2.ONE*z
-	position=Vector2(960,FLOOR_Y)*(1-z)
+func frame(_tick):
+	pass

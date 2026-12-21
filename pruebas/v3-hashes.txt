@@ -1,0 +1,4 @@
+Hash                                                             Archivo
+----                                                             -------
+20B2D6706D6986CDDC0BBA0298D339E5625A602662CDB94AA47B862CE8A6E0C6 A Mano Limpia.exe
+B71BD2117E7B44620C48A3C7350AE62EE9A8FC9680C5F05D628AD17914FB4556 A-Mano-Limpia-Windows-x64.zip

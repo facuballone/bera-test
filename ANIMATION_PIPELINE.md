@@ -25,6 +25,8 @@ La utilidad usa Sharp para decodificar y empaquetar. Busca componentes conectado
 | motion | 24–29 | Cambios de peso, pasos y aterrizaje |
 | transition | 30–35 | Intermedios de ataque, retorno y victoria |
 | fall | 36–41 | Despegue, ápice, descenso, caída y recuperación |
+| low | 42–47 | Apoyo en una mano, dos extensiones de pierna, carga del gancho, subida y remate |
+| patience | 48–53 | Solo Joaco. Mirada baja, cobertura, enojo, carga, hombrazo y retorno |
 
 ## Comparación de alternativas
 

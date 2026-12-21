@@ -1,12 +1,12 @@
 # Personajes y decisiones abiertas
 
-Los dos diseños aprobados se conservan en [Facu](characters/Facu/README.md) y [Joaco](characters/Joaco/README.md). Tienen cinco especiales en total. Las siguientes opciones son propuestas para elegir y ninguna está activada.
+Los dos diseños aprobados se conservan en [Facu](characters/Facu/README.md) y [Joaco](characters/Joaco/README.md). La versión 3 incluye tres especiales por luchador. Para Joaco se implementó «Se me acabó la paciencia» como primera opción jugable. Las dos alternativas se conservan como ideas. Las definitivas siguen abiertas.
 
 ## Tercer especial de Joaco
 
 | Propuesta | Animación y utilidad | Riesgo y respuesta rival |
 |---|---|---|
-| **Se me acabó la paciencia** · recomendada | Joaco esquiva la mirada, aprieta el puño y planta las botas. Si recibe un golpe directo en esa breve postura, responde con un hombrazo dorado que aleja al rival. Sirve para cortar presión previsible. | Si nadie lo toca se queda inclinado, expuesto a un golpe fuerte. Facu puede amagar, esperar o disparar desde lejos. |
+| **Se me acabó la paciencia** · jugable | Joaco esquiva la mirada, aprieta el puño y planta las botas. Si recibe un golpe directo en esa breve postura, responde con un hombrazo dorado que aleja al rival. Sirve para cortar presión previsible. | Si nadie lo toca se limpia la boca y queda expuesto a un golpe fuerte. Facu puede amagar, esperar o disparar desde lejos. |
 | Salí vos | Se cubre la cara detrás del antebrazo y abre un dije. Una criatura pequeña, mezcla de mulita y luciérnaga, rueda por el suelo en línea recta. Cierra el paso a la retirada sin atrapar. | La criatura avisa con dos destellos. El rival salta y castiga el tiempo que Joaco tarda en guardarla. |
 | Hasta acá | Mira al piso, raspa el suelo con la bota y avanza dos pasos detrás del hombro. Aguanta un impacto ligero y empuja al rival hacia la esquina. | No cambia de dirección una vez iniciado. Un salto cruzado o una patada fuerte lo frena. |
 

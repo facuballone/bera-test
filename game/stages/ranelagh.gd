@@ -16,19 +16,17 @@ func _ready():
 	paint.shader=preload("res://stages/sunset.gdshader")
 	illustration.material=paint
 	add_child(illustration)
+	var width=2079.0
+	var factor=width/VIEW.get_width()
+	illustration.scale=Vector2.ONE*factor
+	illustration.position=Vector2((1920-width)*.5,1080-VIEW.get_height()*factor)
 
 func change():
 	light=not light
 	illustration.material.set_shader_parameter("lift",light)
 
-func frame(z,t,x1,x2):
-	# La calle queda anclada al suelo y el puente se mueve menos que los luchadores.
+func frame(t):
 	tick=t
-	var width=1980.0+660.0*(z-.85)
-	var factor=width/VIEW.get_width()
-	var drift=clampf((960.0-(x1+x2)*.5)*.033,-24.0,24.0)
-	illustration.scale=Vector2.ONE*factor
-	illustration.position=Vector2((1920-width)*.5+drift,1080-VIEW.get_height()*factor)
 	queue_redraw()
 
 func _draw():

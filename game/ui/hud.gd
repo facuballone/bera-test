@@ -2,8 +2,8 @@ extends "res://ui/ink.gd"
 const FACES=[preload("res://art/face0.png"),preload("res://art/face1.png")]
 const MODES=["FACU   VS   CPU","CPU   VS   JOACO","DOS JUGADORES"]
 const LEVELS=["FÁCIL","NORMAL","DIFÍCIL"]
-const LABELS=[["RAYO","SOBRECARGA","ERROR 404"],["CAPTURA","TRAGO"]]
-const SHORT=[["Q","E","R"],["U","I"]]
+const LABELS=[["RAYO","SOBRECARGA","ERROR 404"],["CAPTURA","TRAGO","PACIENCIA"]]
+const SHORT=[["Q","E","R"],["U","I","O"]]
 var trail=[1.0,1.0]
 
 func bars(g,mode):
@@ -57,7 +57,7 @@ func bars(g,mode):
 			var m=f.book[key]
 			var cool=f.cd.get(key,0)
 			var available=cool==0 and f.energy>=m.cost
-			var w=[213,278,252][j] if i==0 else [240,202][j]
+			var w=[213,278,252][j] if i==0 else [240,201,251][j]
 			var left=x+offset if i==0 else x-offset-w
 			slab(left,984,w,64,Color("0b101bf5"),13)
 			slab(left,1048,w*(1.0-cool/float(m.cool)),4,c if available else SOFT)
@@ -69,7 +69,7 @@ func bars(g,mode):
 	slab(884,29,152,5,PAPER)
 	txt("%02d"%ceili(g.clock/60.0),957,117,99,RED if g.clock<=600 else PAPER,1,TITLE)
 	txt("RONDA  %d"%g.round_no,960,144,24,SOFT,1)
-	txt("ESC   PAUSA     /     F1   CONTROLES",1036,1027,24,SOFT,1)
+	txt("ESC   PAUSA    /    F1   AYUDA",973,1027,23,SOFT,1)
 
 func banner(g):
 	if g.phase=="intro" or (g.phase=="fight" and g.tick<24):
@@ -120,22 +120,25 @@ func menu(mode,level,paused,stage_index):
 
 func help_screen():
 	slab(0,0,1920,1080,Color("070e1af7"))
-	txt("CONTROLES",219,146,91,PAPER,0,TITLE)
+	txt("CONTROLES",219,104,80,PAPER,0,TITLE)
 	var rows=[
 		["ACCIÓN","JUGADOR 1","JUGADOR 2","MANDO"],
 		["Moverse / saltar / agacharse","A D  /  W  /  S","← →  /  ↑  /  ↓","Cruceta o stick izquierdo"],
 		["Guardia","Espacio","Shift","LB"],
 		["Puño ligero / fuerte","F  /  G","J  /  K","X  /  Y"],
 		["Patada ligera / fuerte","V  /  B","N  /  M","A  /  B"],
+		["Barrida corta / larga","S + V  /  S + B","↓ + N  /  ↓ + M","↓ + A  /  ↓ + B"],
+		["Gancho ascendente","S + G","↓ + K","↓ + Y"],
 		["Rayo  /  Captura y patada","Q","U","RB"],
 		["Sobrecarga  /  Trago","E","I","LT"],
-		["Error 404  ·  solo Facu","R","—","RT"],
+		["Error 404  /  Paciencia","R","O","RT"],
 		["Confirmar / pausa","Enter  /  Esc","Enter  /  Esc","A  /  Start"]]
 	for i in rows.size():
-		var y=231+i*68
-		if i%2==0: slab(215,y-44,1480,61,Color("202c3b"),9)
+		var y=169+i*60
+		if i%2==0: slab(215,y-41,1480,54,Color("202c3b"),9)
 		for j in 4:
 			txt(rows[i][j],[237,732,1043,1340][j],y,32,[PAPER,RED,GOLD,CYAN][j] if i==0 else PAPER)
-	txt("Contra la CPU usás J1 con cualquiera de los dos. Saltá y atacá para patear en el aire.",229,857,32,CYAN)
-	txt("F2   Cajas      F3   Congelar      F4   Avanzar un tick      F5   Reiniciar      F6   Fondo      F7   Visor",229,916,30,SOFT)
+	txt("Contra CPU usá J1. Para cubrirte de barridas, mantené abajo + guardia. Saltá y atacá para patear en el aire.",229,840,30,CYAN)
+	txt("Paciencia de Joaco  ·  Activala justo antes de recibir un golpe frontal. No frena barridas ni poderes.",229,884,30,GOLD)
+	txt("F2   Cajas      F3   Congelar      F4   Avanzar un tick      F5   Reiniciar      F6   Fondo      F7   Visor",229,936,30,SOFT)
 	txt("F1  /  ESC     VOLVER",229,1000,40,GOLD,0,TITLE)

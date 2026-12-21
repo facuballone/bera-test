@@ -1,0 +1,44 @@
+Checks=97 failures=0
+New attack checks=404 failures=0
+OK Ranelagh por defecto
+OK Tab a práctica
+OK X del mando cambia fondo
+OK mouse práctica
+OK mouse Ranelagh
+OK Joaco vs Facu CPU difícil
+OK J1 controls Joaco
+OK pause preview
+OK cancel pause preserves stage and fight
+OK confirm practice
+OK two keyboard maps
+OK debug pause
+OK step
+OK reset
+OK help
+OK viewer
+OK Facu vs Joaco CPU
+OK ray via physical Q
+OK fixed camera 0
+OK fixed camera 1
+OK keyboard upper
+OK keyboard reap
+OK keyboard sweep
+OK J2 O activates Paciencia
+OK Joaco vs CPU R activates Paciencia
+OK Joaco 54 poses
+OK Facu 48 poses
+Real pads []
+OK two virtual pads
+OK virtual pad down + Y and RT
+stage=0 mode=0 phase=match wins=[2, 0] rounds=2
+rematch OK
+stage=0 mode=1 phase=match wins=[0, 2] rounds=2
+rematch OK
+stage=0 mode=2 phase=match wins=[2, 0] rounds=2
+rematch OK
+stage=1 mode=0 phase=match wins=[2, 0] rounds=2
+rematch OK
+stage=1 mode=1 phase=match wins=[0, 2] rounds=2
+rematch OK
+stage=1 mode=2 phase=match wins=[2, 0] rounds=2
+rematch OK

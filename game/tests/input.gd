@@ -85,6 +85,44 @@ func run():
 	tap(KEY_Q)
 	m.advance()
 	check(m.game.p[0].move=="ray","ray via physical Q")
+	m.mode=2
+	for stage in 2:
+		m.select_stage(stage)
+		m.game.reset(false)
+		m.repaint()
+		var stable=true
+		var bg=m.stage.illustration if stage==0 else m.stage
+		var initial=bg.global_transform
+		tap(KEY_W)
+		tap(KEY_UP)
+		for step in 65:
+			m.advance()
+			stable=stable and m.arena_view.global_transform==Transform2D.IDENTITY and bg.global_transform==initial
+		check(stable and m.game.p[0].y==0 and m.game.p[1].y==0,"fixed camera "+str(stage))
+	for pair in [[KEY_G,KEY_K,"upper"],[KEY_B,KEY_M,"reap"],[KEY_V,KEY_N,"sweep"]]:
+		m.game.reset(false)
+		tap(KEY_S)
+		tap(KEY_DOWN)
+		tap(pair[0])
+		tap(pair[1])
+		m.advance()
+		check(m.game.p[0].move==pair[2] and m.game.p[1].move==pair[2],"keyboard "+pair[2])
+	m.game.reset(false)
+	tap(KEY_O)
+	m.advance()
+	check(m.game.p[1].move=="patience","J2 O activates Paciencia")
+	m.mode=1
+	m.game.reset(false)
+	tap(KEY_R)
+	m.advance()
+	check(m.game.p[1].move=="patience","Joaco vs CPU R activates Paciencia")
+	tap(KEY_F7)
+	tap(KEY_DOWN)
+	tap(KEY_LEFT)
+	check(m.arena_view.chosen==53,"Joaco 54 poses")
+	tap(KEY_UP)
+	check(m.arena_view.chosen<48 and m.arena_view.count_poses()==48,"Facu 48 poses")
+	tap(KEY_ESCAPE)
 	print("Real pads ",Input.get_connected_joypads())
 	if Input.get_connected_joypads().size()==0:
 		for i in 2:
@@ -96,5 +134,17 @@ func run():
 			Input.parse_input_event(btn)
 		Input.flush_buffered_events()
 		check((m.input.read(0,[0,1])&16) and (m.input.read(1,[0,1])&64),"two virtual pads")
-		
+		for index in [JOY_BUTTON_DPAD_DOWN,JOY_BUTTON_Y]:
+			var press=InputEventJoypadButton.new()
+			press.device=0
+			press.button_index=index
+			press.pressed=true
+			Input.parse_input_event(press)
+		var trigger=InputEventJoypadMotion.new()
+		trigger.device=1
+		trigger.axis=JOY_AXIS_TRIGGER_RIGHT
+		trigger.axis_value=.9
+		Input.parse_input_event(trigger)
+		Input.flush_buffered_events()
+		check((m.input.read(0,[0,1])&72)==72 and (m.input.read(1,[0,1])&2048)!=0,"virtual pad down + Y and RT")
 	quit(fails)

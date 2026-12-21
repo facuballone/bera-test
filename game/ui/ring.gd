@@ -8,9 +8,12 @@ var focus=-1
 var chosen=0
 var zoom=1.0
 
+func count_poses():
+	return P.H[focus].size()
+
 func _ready():
 	for i in 2:
-		for j in 42:
+		for j in P.H[i].size():
 			sprites[i].append(load("res://art/%d_%d.png"%[i,j]))
 	glow_tex=GradientTexture2D.new()
 	glow_tex.width=256
@@ -30,7 +33,7 @@ func update_fx(g):
 	for e in g.events:
 		e.age=0
 		fx.append(e)
-		if e.kind in ["heavy","error"]:shake=8
+		if e.kind in ["heavy","error","upper","shoulder"]:shake=8
 		if e.kind=="hit":shake=4
 
 func glow(pos,r,c):
@@ -101,6 +104,27 @@ func fighter(f,t):
 	var idx=P.index(f,t)
 	var pos=Vector2(f.x,FLOOR_Y-f.y)
 	if f.state=="caught":return
+	if idx==49:
+		var origin=pos+Vector2(0,-292)
+		glow(origin,385,Color("ffae2475"))
+		for j in 3:
+			ring(origin,253+j*12,Color("ffc552c5"),4,t*.06+j*TAU/3,1.36)
+	if idx in [50,51,52]:
+		glow(pos-Vector2(0,275),427,Color("ffb528c0"))
+		for j in 9:
+			var pt=pos+Vector2(-f.face*(54+j*14),-130-j*39)
+			draw_line(pt,pt-Vector2(f.face*(76+77*sin(j*14+t)),15),GOLD,5,true)
+	if idx in [43,44]:
+		var foot=pos+Vector2(f.face*(38 if idx==43 else 83),-61)
+		draw_set_transform(foot,0,Vector2(f.face,.23))
+		for k in 3:
+			ring(Vector2.ZERO,(253 if idx==43 else 291)-k*21,Color(ACCENT[f.id],.69-k*.13),7-k,-.38,1.82)
+		draw_set_transform(Vector2.ZERO)
+	if idx in [46,47] and f.age<=f.book.upper.start+10:
+		draw_set_transform(pos+Vector2(-f.face*89,-439),0,Vector2(f.face,1))
+		for k in 3:
+			ring(Vector2.ZERO,289-k*17,Color(ACCENT[f.id],.83-k*.20),9-k*2,-.69 if idx==47 else .11,1.3)
+		draw_set_transform(Vector2.ZERO)
 	if f.state=="attack" and f.move in ["ray","error","ball","boost","drink"]:
 		var r=float(f.age)/f.book[f.move].start
 		if r<=1.1:
@@ -127,13 +151,20 @@ func fighter(f,t):
 			var a=tip-Vector2(f.face*20,15*i)
 			draw_line(a,a+Vector2(-f.face*(110+i*28),30+i*3),Color(ACCENT[f.id],.8),5-i,true)
 	sprite(f,idx,pos,1,Color(1.95,1.85,1.75) if f.flash>2 else Color.WHITE)
+	if idx==49:
+		var x=clampf(f.x,145,1775)
+		slab(x-133,222,260,47,INK,10)
+		txt("PACIENCIA",x,258,35,GOLD,1,TITLE)
+		slab(x-133,270,260*(1.0-(f.age-f.book.patience.start)/float(f.book.patience.active)),6,GOLD)
+	if idx==52:
+		glow(pos+Vector2(f.face*211,-315),128,Color("ffb935bf"))
 	if f.state=="error":
 		for j in 14:
 			slab(pos.x+sin(t*.48+j*34)*145-42,pos.y-30-fposmod(j*87+5*t,484),38+j*6,3+j%7,RED if j%2 else CYAN)
 		slab(pos.x-117,291,234,48,INK,9)
 		txt("ERROR 404   %.1f"%(f.lock/60.0),pos.x,328,36,RED,1,TITLE)
 	if f.id==0 and f.buff:
-		var hands={0:[-37,405,132,418],1:[41,388,136,436],7:[-28,410,299,449],8:[70,405,339,413],19:[-35,419,248,441],21:[-154,316,169,311],24:[-35,408,112,400],25:[4,375,123,398],4:[59,431,90,463],6:[-95,455,147,316],23:[335,388,342,329],18:[-111,289,-91,274]}
+		var hands={45:[-49,247,166,301],46:[-63,282,205,412],47:[-26,269,261,598],0:[-37,405,132,418],1:[41,388,136,436],7:[-28,410,299,449],8:[70,405,339,413],19:[-35,419,248,441],21:[-154,316,169,311],24:[-35,408,112,400],25:[4,375,123,398],4:[59,431,90,463],6:[-95,455,147,316],23:[335,388,342,329],18:[-111,289,-91,274]}
 		if idx in hands:
 			var coords=hands[idx]
 			for j in [0,2]:
@@ -157,7 +188,16 @@ func impact(e):
 		for j in 6:
 			draw_circle(pos+Vector2((j-2.5)*63*r,-r*(j%3)*24),24*r,Color(PAPER,.4*(1-r)))
 		return
-	var size=228 if e.kind in ["heavy","power","ball","error"] else 133
+	var size=228 if e.kind in ["heavy","power","ball","error","upper","shoulder","counter"] else 133
+	if e.kind=="counter":
+		col=GOLD
+		var x=clampf(pos.x,155,1765)
+		txt("¡BASTA!",x,pos.y-143,68,INK,1,TITLE)
+		txt("¡BASTA!",x-4,pos.y-149,68,GOLD,1,TITLE)
+	if e.kind in ["sweep","reap"]:
+		draw_set_transform(pos,0,Vector2(1,.35))
+		ring(Vector2.ZERO,40+r*241,Color(PAPER,1-r),8*(1-r))
+		draw_set_transform(Vector2.ZERO)
 	glow(pos,size*(1-r),Color(col,1-r))
 	ring(pos,size*(.2+r*.7),Color(col,1-r),8*(1-r))
 	for i in 17:

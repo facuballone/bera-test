@@ -1,5 +1,20 @@
 # Estado de desarrollo · 21 de diciembre de 2026
 
+## Versión 3 · Barridas, ganchos y Paciencia
+
+[Controles](README.md) · [Barrida](capturas/28-barrida-facu.png) · [Gancho](capturas/33-gancho-joaco.png) · [Paciencia](capturas/34-paciencia.png) · [Hombrazo](capturas/36-hombrazo.png) · [Cámara fija](capturas/37-camara-fija.png)
+
+Facu y Joaco ganaron dos barridas y un gancho al agacharse. Joaco tiene un tercer poder, Se me acabó la paciencia, disponible con R contra la CPU, O como J2 y RT con mando. Es una respuesta a ataques físicos de frente. La guardia baja detiene barridas. La CPU puede usar estas opciones. Las dos arenas conservan escala y posición durante el salto. El efecto de vibración de impacto y el zoom manual del visor se mantienen.
+
+Se añadieron 18 dibujos originales con referencia a los diseños aprobados. El visor F7 recorre 48 poses de Facu y 54 de Joaco. La interfaz se dibuja detrás de los luchadores para que el salto no quede recortado. En el punto más alto, la figura puede tapar momentáneamente una parte del marcador.
+
+- [Integración](pruebas/v3-integracion.txt). Pasaron las 404 comprobaciones específicas de ataques y poses, las 97 de regresión corta, los controles simulados y las seis partidas con revancha. Se verificaron 65 pasos de salto en cada escenario con transformaciones constantes. Se probaron giros, esquinas, guardia baja, evasión, gancho temprano y tardío, interrupciones, reuso y salida de la contra. Falta probar los mandos físicos.
+- [Balance final](pruebas/v3-120.txt). La batería larga de 421 comprobaciones incluye 360 peleas. Facu ganó 174 y Joaco 186. Con [147 de daño](pruebas/v3-147.txt), Joaco había ganado 195. Se eligió 120 y se conservaron los 20 ticks de ventana. Los resultados automatizados requieren contraste con personas.
+- [Rendimiento](pruebas/v3-perf.txt). En la misma RTX 3070 Ti a 1080p, 600 cuadros sin sincronización vertical por fondo, el percentil 95 fue 3,099 ms en Ranelagh y 2,718 ms en Práctica.
+- [Verificación del paquete](pruebas/v3-hashes.txt). La copia extraída del ZIP local coincidió con el ejecutable, cargó los 104 recursos de personajes y cerró con código 0 tras 120 cuadros. Las partidas automatizadas se probaron con el proyecto de Godot.
+
+Próximo paso sugerido para pruebas humanas con dos mandos. Comprobar si la guardia baja se entiende al primer intento y si el hombrazo recompensa la anticipación sin frenar demasiado el ataque.
+
 ## Versión 2 · Ranelagh
 
 [Cómo jugar y compilar](README.md) · [Menú](capturas/22-menu-ranelagh.png) · [Pelea](capturas/23-ranelagh.png) · [Salto](capturas/25-ranelagh-salto.png)

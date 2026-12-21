@@ -39,7 +39,7 @@ async function sheet(name,id,type,start){
 async function build(){
  for(let id of [0,1]){
   let n=['Facu','Joaco'][id]
-  for(let [i,t] of ['base','attack','hurt','power','motion','transition','fall'].entries())await sheet(n,id,t,i*6)
+  for(let [i,t] of ['base','attack','hurt','power','motion','transition','fall','low','patience'].entries())await sheet(n,id,t,i*6)
   await sharp('characters/'+n+'/aprobado.png').extract({left:105,top:65,width:412,height:412}).resize(240).png().toFile('game/art/face'+id+'.png')
  }
 }
