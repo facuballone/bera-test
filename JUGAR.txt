@@ -1,0 +1,35 @@
+A MANO LIMPIA   /   FACU VS. JOACO
+Versión de prueba 2 · Ranelagh para Windows x64
+
+Abrí A Mano Limpia.exe. No requiere instalación ni conexión.
+Elegí el modo con izquierda y derecha y la dificultad con arriba y abajo.
+Tab, X del mando o clic sobre el nombre para elegir Ranelagh o Práctica.
+También podés cambiar de escenario desde la pausa. Enter reinicia con el cambio
+y Esc cancela la selección y sigue la pelea anterior.
+Enter para pelear o pedir revancha. Esc para pausar.
+F1 muestra controles. F11 cambia pantalla completa. F5 reinicia.
+
+Contra CPU usás las teclas de J1 tanto con Facu como con Joaco.
+En dos jugadores, J1 controla a Facu y J2 a Joaco.
+
+                               J1          J2            Mando
+Movimiento                     A D         Flechas       Stick o cruceta
+Saltar y agacharse             W S         Arriba abajo  Arriba abajo
+Guardia                        Espacio     Shift         LB
+Puños ligero y fuerte          F G         J K           X Y
+Patadas ligera y fuerte        V B         N M           A B
+Rayo o Captura                 Q           U             RB
+Sobrecarga o Trago             E           I             LT
+Error 404 (solo Facu)          R           -             RT
+
+Mando 1 comparte J1, mando 2 comparte J2. A confirma y Start pausa.
+En el aire pulsá un ataque para patear. Probá F, V, G, B al conectar de cerca.
+Los números en turquesa son energía. Los decimales indican recarga en segundos.
+Gana quien se lleva dos rondas. Al llegar a cero se compara el porcentaje de vida.
+
+F2 muestra cajas. F3 congela. F4 avanza un paso. F6 cambia el contraste.
+F7 abre el visor. Flechas para cambiar personaje y pose, Espacio para reproducir.
+Esta entrega se centra en el combate y todavía no tiene audio.
+
+Creado con Godot 4.5.1 y tipografía Barlow Condensed.
+Conservá los archivos de licencias al compartir el paquete.

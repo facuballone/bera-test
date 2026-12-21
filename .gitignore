@@ -1,0 +1,13 @@
+game/.godot/
+tools/node_modules/
+tools/*.exe
+tools/*.zip
+tools/templates/
+tools/*.png
+build/
+*.zip
+private/
+fotos/
+**/fotos/
+**/private/
+*.log
