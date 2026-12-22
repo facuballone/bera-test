@@ -14,7 +14,7 @@ node tools/atlas.cjs
 La utilidad usa Sharp para decodificar y empaquetar. Busca componentes conectados, verifica seis islas principales por hoja, ordena filas, registra límites y conserva un borde de alfa. Si cambia un original, revisar el orden, huecos y accesorios pequeños. Vuelve a guardar los sprites y retratos en game/art. Las dependencias no se distribuyen con el juego.
 
 4. Ajustar en [poses.gd](game/ui/poses.gd) el factor de altura H y el ancla horizontal ANCHOR de cada recorte. La posición del suelo es común y el pie de apoyo guía el ancla en patadas. Las figuras tienen un único sentido de dibujo. El reflejo lateral también invierte el lado del reloj y la botella.
-5. F7 inspecciona dibujos, no una cronología de ataque. Usar F2, F3 y F4 durante una partida local para revisar las transiciones reales, el alcance y la recuperación. [photos.gd](game/tests/photos.gd) captura el juego con entradas reproducibles. Los destellos, rayos, interferencia, vibración y la esfera se dibujan por separado.
+5. F7 inspecciona dibujos, no una cronología de ataque. Usar F2, F3 y F4 durante una partida local para revisar las transiciones reales, el alcance y la recuperación. [photos.gd](game/tests/photos.gd) captura el juego con entradas reproducibles. Los destellos, guante, interferencia, vibración y la esfera se dibujan por separado.
 
 | Hoja | Índices internos | Contenido |
 |---|---|---|
@@ -26,7 +26,16 @@ La utilidad usa Sharp para decodificar y empaquetar. Busca componentes conectado
 | transition | 30–35 | Intermedios de ataque, retorno y victoria |
 | fall | 36–41 | Despegue, ápice, descenso, caída y recuperación |
 | low | 42–47 | Apoyo en una mano, dos extensiones de pierna, carga del gancho, subida y remate |
+| tech | 48–53 | Solo Facu. Carga, puño y retorno, impulso de Glitch Dash, codazo y recuperación |
 | patience | 48–53 | Solo Joaco. Mirada baja, cobertura, enojo, carga, hombrazo y retorno |
+
+La opción `node tools/atlas.cjs --tech` regenera únicamente los seis recortes nuevos desde [tech.png](characters/Facu/tech.png). Las anclas usan los apoyos de las botas. El codazo extendido llega aproximadamente a 252 unidades del ancla. Los puntos de los antebrazos en [tech.gd](game/ui/tech.gd) alinean los circuitos con los gestos. El visor muestra la ilustración y la pelea agrega los efectos. Ver [instrucción de generación y referencias](characters/Facu/tech.md).
+
+## Ari
+
+Para reconstruir solo sus 43 dibujos y su retrato, ejecutá `node tools/atlas.cjs --ari`. El orden de [las hojas de Ari](characters/Ari/README.md) difiere del de Facu y Joaco. Los índices 0–5 son de base, 6–11 de golpes, 12–17 de movimientos y victoria, 18–23 de reacciones y 24–29 de ataques bajos y gancho. Los índices 30–32 corresponden a la guitarra, 33–35 al agarre y 36–41 al salame. El 42 usa la guardia de referencia. El retrato sale de su póster.
+
+La función `ari_index` de poses.gd elige cada gesto. [ari_fx.gd](game/ui/ari_fx.gd) agrega los trazos y la onda en tiempo de juego. [ari_photos.gd](game/tests/ari_photos.gd) reproduce las capturas 55 a 70 con el simulador.
 
 ## Comparación de alternativas
 

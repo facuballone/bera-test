@@ -39,9 +39,27 @@ async function sheet(name,id,type,start){
 async function build(){
  for(let id of [0,1]){
   let n=['Facu','Joaco'][id]
-  for(let [i,t] of ['base','attack','hurt','power','motion','transition','fall','low','patience'].entries())await sheet(n,id,t,i*6)
+  for(let [i,t] of ['base','attack','hurt','power','motion','transition','fall','low',id===0?'tech':'patience'].entries())await sheet(n,id,t,i*6)
   await sharp('characters/'+n+'/aprobado.png').extract({left:105,top:65,width:412,height:412}).resize(240).png().toFile('game/art/face'+id+'.png')
  }
+ await buildAri()
+ await buildNahu()
 }
-build()
+async function buildNahu(){
+ const sources=['base','attack','motion','hurt','low','rebaje','pedro','corte','flair','helmet','bike']
+ for(const [i,name] of sources.entries()){
+  if(!fs.existsSync('characters/Nahu/'+name+'.png'))throw Error('Falta hoja de Nahu: '+name)
+  await sheet('Nahu',3,name,i*6)
+ }
+ await sharp('characters/Nahu/aprobado.png').extract({left:84,top:45,width:494,height:494}).resize(240).png().toFile('game/art/face3.png')
+}
+async function buildAri(){
+ for(const [i,t] of ['base','attack','motion','hurt','low','riff','salame'].entries())await sheet('Ari',2,t,i*6)
+ await sharp('characters/Ari/guardia-v1.png').extract({left:77,top:11,width:869,height:1513}).resize(null,620).png().toFile('game/art/2_42.png')
+ await sharp('characters/Ari/poster-v1.png').extract({left:74,top:80,width:532,height:532}).resize(240).png().toFile('game/art/face2.png')
+}
+if(process.argv.includes('--tech'))sheet('Facu',0,'tech',48)
+else if(process.argv.includes('--ari'))buildAri()
+else if(process.argv.includes('--nahu'))buildNahu()
+else build()
 

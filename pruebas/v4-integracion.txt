@@ -1,0 +1,55 @@
+chain overclock=false hits=4 dmg=232
+chain overclock=true hits=8 dmg=302
+difficulty=0 Facu wins=1/12 longest=1 captures=40 starts={ "magnet": 73, "drink": 20, "jab": 144, "snap": 81, "kick": 206, "ball": 48, "cross": 64, "sweep": 56, "reap": 63, "upper": 73, "dash": 49, "patience": 8, "shoulder": 8, "overclock": 18 }
+difficulty=1 Facu wins=5/12 longest=5 captures=31 starts={ "ball": 53, "upper": 74, "air": 90, "sweep": 72, "reap": 68, "cross": 86, "magnet": 87, "kick": 161, "dash": 53, "snap": 106, "overclock": 29, "drink": 23, "jab": 113, "patience": 18, "shoulder": 16 }
+difficulty=2 Facu wins=5/12 longest=5 captures=30 starts={ "ball": 59, "overclock": 33, "upper": 106, "kick": 175, "dash": 59, "reap": 35, "air": 138, "snap": 118, "cross": 105, "patience": 17, "shoulder": 15, "drink": 30, "magnet": 86, "sweep": 27, "jab": 77 }
+Checks=88 failures=0
+New attack checks=410 failures=0
+Combo E F V G Q, lado 1, contactos 10, daño 344
+Combo E F V G Q, lado -1, contactos 10, daño 344
+Tech checks=288 failures=0
+OK Ranelagh por defecto
+OK Tab a práctica
+OK X del mando cambia fondo
+OK mouse práctica
+OK mouse Ranelagh
+OK Joaco vs Facu CPU difícil
+OK J1 controls Joaco
+OK pause preview
+OK cancel pause preserves stage and fight
+OK confirm practice
+OK two keyboard maps
+OK debug pause
+OK step
+OK reset
+OK help
+OK viewer
+OK Facu vs Joaco CPU
+OK Facu keyboard magnet
+OK Facu keyboard dash
+OK Facu keyboard overclock
+OK fixed camera 0
+OK fixed camera 1
+OK keyboard upper
+OK keyboard reap
+OK keyboard sweep
+OK J2 O activates Paciencia
+OK Joaco vs CPU R activates Paciencia
+OK Joaco 54 poses
+OK Facu 54 poses
+Real pads []
+OK two virtual pads
+OK virtual pad down + Y and RT
+OK virtual pad RB and LT
+stage=0 mode=0 phase=match wins=[2, 0] rounds=2
+rematch OK
+stage=0 mode=1 phase=match wins=[0, 2] rounds=2
+rematch OK
+stage=0 mode=2 phase=match wins=[0, 2] rounds=2
+rematch OK
+stage=1 mode=0 phase=match wins=[2, 0] rounds=2
+rematch OK
+stage=1 mode=1 phase=match wins=[0, 2] rounds=2
+rematch OK
+stage=1 mode=2 phase=match wins=[0, 2] rounds=2
+rematch OK

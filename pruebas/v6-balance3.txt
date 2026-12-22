@@ -1,0 +1,14 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+NAHU vs FACU level=0 wins by slot [11, 11] of 20 each. Attempts { "rebaje": 140, "retorno": 60, "pedro": 16, "pedro_alto": 3, "corte": 36 } hits { "rebaje": 0, "retorno": 49, "pedro": 10, "pedro_alto": 0, "corte": 7 }
+NAHU vs FACU level=1 wins by slot [12, 10] of 20 each. Attempts { "rebaje": 120, "retorno": 45, "pedro": 149, "pedro_alto": 56, "corte": 121 } hits { "rebaje": 0, "retorno": 30, "pedro": 38, "pedro_alto": 19, "corte": 14 }
+NAHU vs FACU level=2 wins by slot [8, 9] of 20 each. Attempts { "rebaje": 123, "retorno": 60, "pedro": 102, "pedro_alto": 43, "corte": 146 } hits { "rebaje": 0, "retorno": 30, "pedro": 30, "pedro_alto": 7, "corte": 6 }
+NAHU wins vs FACU 61/120
+NAHU vs JOACO level=0 wins by slot [15, 15] of 20 each. Attempts { "rebaje": 138, "retorno": 64, "pedro": 14, "pedro_alto": 2, "corte": 42 } hits { "rebaje": 0, "retorno": 54, "pedro": 12, "pedro_alto": 2, "corte": 22 }
+NAHU vs JOACO level=1 wins by slot [8, 9] of 20 each. Attempts { "rebaje": 147, "retorno": 69, "pedro": 110, "pedro_alto": 48, "corte": 108 } hits { "rebaje": 0, "retorno": 38, "pedro": 35, "pedro_alto": 22, "corte": 21 }
+NAHU vs JOACO level=2 wins by slot [3, 3] of 20 each. Attempts { "rebaje": 170, "retorno": 77, "pedro": 80, "pedro_alto": 36, "corte": 121 } hits { "rebaje": 0, "retorno": 39, "pedro": 18, "pedro_alto": 14, "corte": 2 }
+NAHU wins vs JOACO 53/120
+NAHU vs ARI level=0 wins by slot [4, 4] of 20 each. Attempts { "rebaje": 192, "retorno": 86, "pedro": 14, "pedro_alto": 4, "corte": 14 } hits { "rebaje": 0, "retorno": 60, "pedro": 8, "pedro_alto": 0, "corte": 4 }
+NAHU vs ARI level=1 wins by slot [10, 7] of 20 each. Attempts { "rebaje": 186, "retorno": 75, "pedro": 128, "pedro_alto": 39, "corte": 104 } hits { "rebaje": 0, "retorno": 55, "pedro": 55, "pedro_alto": 13, "corte": 8 }
+NAHU vs ARI level=2 wins by slot [9, 9] of 20 each. Attempts { "rebaje": 168, "retorno": 79, "pedro": 96, "pedro_alto": 34, "corte": 107 } hits { "rebaje": 0, "retorno": 57, "pedro": 29, "pedro_alto": 9, "corte": 4 }
+NAHU wins vs ARI 43/120

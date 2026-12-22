@@ -23,20 +23,16 @@ func run_for(g,n,l=0,r=0):
 func _init():
 	for side in [1,-1]:
 		for guard in [0,B.GUARD]:
-			var g=arena(790,side)
+			var g=arena(555,side)
 			run_for(g,70,512,guard)
-			check(g.p[1].hp==(1110 if guard else 1018),"ray hit / block")
-			g=arena(790,side)
-			run_for(g,16,512)
-			run_for(g,54,0,B.UP)
-			check(g.p[1].hp==1110,"jump ray")
+			check(g.p[1].hp==(1110 if guard else 1110-g.p[0].book.magnet.damage),"magnet hit / block")
 			g=arena(620,side)
 			run_for(g,160,guard,512)
 			check(g.p[0].hp==(1000 if guard else 840),"capture once / block")
 			check(g.cage.is_empty() and g.p[0].state!="caught","capture exit")
 			g=arena(315,side)
-			run_for(g,32,2048,guard)
-			check((g.p[1].state=="error")==(!guard),"404 guard")
+			run_for(g,27,1024,guard)
+			check(g.p[1].state==("block" if guard else "hurt"),"dash guard")
 		var c=arena(245,side)
 		c.p[0].x=165 if side>0 else 1755
 		c.p[1].x=c.p[0].x+side*245
@@ -44,20 +40,7 @@ func _init():
 		check(c.p[0].hp==1000 and not c.cage.is_empty(),"corner trapped no damage")
 		run_for(c,130)
 		check(c.p[0].hp==840 and c.p[0].x>=165 and c.p[0].x<=1755 and c.p[0].state=="idle","corner free")
-	var g=arena()
-	run_for(g,25,2048)
-	check(g.p[1].lock==120,"120 start")
-	run_for(g,5)
-	check(g.p[1].lock==120,"hitstop")
-	run_for(g,119)
-	check(g.p[1].lock==1,"119")
-	run_for(g,1,0,16)
-	check(g.p[1].state=="guard","120 ends")
-	g.p[0].cd.clear()
-	g.p[0].energy=100.0
-	run_for(g,35,2048)
-	check(g.p[1].hp==1080,"404 immunity")
-	g=arena(1520)
+	var g=arena(1520)
 	run_for(g,100,512,512)
 	check(g.p[0].hp==1000 and g.p[1].hp==1110,"both miss")
 	g=arena(650)
@@ -76,18 +59,18 @@ func _init():
 	check(g.cage.is_empty() and g.phase=="over","timeout capture")
 	g=arena()
 	run_for(g,38,0,512)
-	g.resolve(g.p[0],g.p[1],"ray",1)
+	g.resolve(g.p[0],g.p[1],"magnet",1)
 	check(g.cage.is_empty() and g.p[0].hp==1000 and g.p[0].state=="idle","interrupt cage")
 	for id in 2:
 		g=arena()
-		run_for(g,55,1024 if id==0 else 32,1024 if id==1 else 32)
+		run_for(g,55,2048 if id==0 else 32,1024 if id==1 else 32)
 		check(g.p[id].buff==0 and g.p[id].hp<g.p[id].bio.health,"interrupt buff")
 		g=arena()
-		run_for(g,64,1024 if id==0 else 0,1024 if id==1 else 0)
+		run_for(g,64,2048 if id==0 else 0,1024 if id==1 else 0)
 		var duration=g.p[id].buff
 		check(duration>0,"buff active")
 		run_for(g,2)
-		run_for(g,10,1024,1024)
+		run_for(g,10,2048,1024)
 		check(g.p[id].buff==duration-12,"no refresh")
 		run_for(g,310)
 		check(not g.p[id].buff and g.p[id].cd.values().max()>0,"buff ends")
@@ -95,25 +78,17 @@ func _init():
 	run_for(g,64,0,1024)
 	run_for(g,15,32)
 	check(g.p[1].hp==1084,"resistance")
-	for boost in [false,true]:
-		for breaks in [false,true]:
-			g=arena(215)
-			g.break_error=breaks
-			if boost: run_for(g,50,1024)
-			run_for(g,66,2048)
-			for i in 115:
-				run_for(g,1,32 if i%18==0 else 0,16)
-			print("404 boost=",boost," break=",breaks," vs guard damage=",1110-g.p[1].hp)
 	for buff in [false,true]:
 		g=arena(210)
-		if buff: run_for(g,50,1024)
+		if buff: run_for(g,50,2048)
 		for bits in [32,128,64,256]:
 			run_for(g,1,bits)
 			for k in 40:
 				if g.p[0].hit and g.p[0].state=="attack" and not g.stop: break
 				run_for(g,1)
-		print("chain boost=",buff," hits=",g.p[0].combo," dmg=",g.p[0].total)
-		check(g.p[0].combo==4,"chain")
+		if buff: run_for(g,B.R.ECHO_DELAY)
+		print("chain overclock=",buff," hits=",g.p[0].combo+g.p[0].echo_hits," dmg=",g.p[0].total)
+		check(g.p[0].combo==4 and g.p[0].echo_hits==(4 if buff else 0),"chain")
 	var games=120 if "--long" in OS.get_cmdline_user_args() else 12
 	for side in [-1,1]:
 		g=arena(220,side)
@@ -132,7 +107,7 @@ func _init():
 		run_for(g,45,512,16)
 		run_for(g,14,0,16)
 		run_for(g,1,512)
-		check(g.p[0].state=="idle" and g.p[0].cd.ray>0,"ray cooldown")
+		check(g.p[0].state=="idle" and g.p[0].cd.magnet>0,"magnet cooldown")
 		g=arena(1550,side)
 		run_for(g,5,512)
 		run_for(g,41)
@@ -145,7 +120,7 @@ func _init():
 		run_for(g,44)
 		check(g.p[0].state=="idle","buffer expires")
 	g=arena()
-	run_for(g,1,1024,1024)
+	run_for(g,1,2048,1024)
 	run_for(g,55)
 	g.clock=1
 	g.p[0].hp=900

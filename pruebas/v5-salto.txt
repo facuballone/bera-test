@@ -1,0 +1,10 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+Ari vs FACU level=0 wins by slot [26, 26] of 60 each. Attempts { "headbang": 128, "riff": 268, "salame": 193 } hits { "headbang": 177, "salame": 133, "riff": 214 }
+Ari vs FACU level=1 wins by slot [36, 38] of 60 each. Attempts { "headbang": 458, "riff": 325, "salame": 428 } hits { "headbang": 893, "salame": 299, "riff": 209 }
+Ari vs FACU level=2 wins by slot [26, 22] of 60 each. Attempts { "headbang": 400, "riff": 426, "salame": 552 } hits { "headbang": 749, "salame": 368, "riff": 263 }
+Ari wins vs FACU 174/360
+Ari vs JOACO level=0 wins by slot [39, 40] of 60 each. Attempts { "headbang": 100, "riff": 301, "salame": 235 } hits { "headbang": 137, "salame": 175, "riff": 263 }
+Ari vs JOACO level=1 wins by slot [36, 31] of 60 each. Attempts { "headbang": 434, "riff": 388, "salame": 484 } hits { "headbang": 870, "salame": 373, "riff": 332 }
+Ari vs JOACO level=2 wins by slot [29, 27] of 60 each. Attempts { "headbang": 340, "riff": 510, "salame": 575 } hits { "headbang": 666, "salame": 424, "riff": 379 }
+Ari wins vs JOACO 202/360

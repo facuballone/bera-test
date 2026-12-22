@@ -1,0 +1,8 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+chain overclock=false hits=4 dmg=232
+chain overclock=true hits=8 dmg=302
+difficulty=0 Facu wins=52/120 longest=1 captures=366 starts={ "magnet": 721, "drink": 253, "jab": 1452, "snap": 728, "kick": 1815, "ball": 535, "cross": 692, "sweep": 698, "reap": 712, "upper": 735, "dash": 537, "patience": 78, "shoulder": 68, "overclock": 240, "air": 3 }
+difficulty=1 Facu wins=64/120 longest=5 captures=293 starts={ "ball": 523, "upper": 752, "air": 955, "sweep": 552, "reap": 671, "cross": 990, "magnet": 845, "kick": 1742, "dash": 563, "snap": 1210, "overclock": 261, "drink": 284, "jab": 1243, "patience": 172, "shoulder": 145 }
+difficulty=2 Facu wins=61/120 longest=5 captures=304 starts={ "ball": 603, "overclock": 332, "upper": 881, "kick": 1730, "dash": 621, "reap": 412, "air": 1287, "snap": 1136, "cross": 1067, "patience": 205, "shoulder": 166, "drink": 343, "magnet": 910, "sweep": 346, "jab": 846 }
+Checks=412 failures=0

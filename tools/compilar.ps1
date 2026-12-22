@@ -11,6 +11,9 @@ New-Item -ItemType Directory -Path (Join-Path $root 'build') -Force | Out-Null
 Invoke-GameBuildStep --import --frame-delay 1000
 Invoke-GameBuildStep --script res://tests/suite.gd
 Invoke-GameBuildStep --script res://tests/low.gd
+Invoke-GameBuildStep --script res://tests/tech.gd
+Invoke-GameBuildStep --script res://tests/ari.gd
+Invoke-GameBuildStep --script res://tests/nahu.gd
 Invoke-GameBuildStep --script res://tests/input.gd
 Invoke-GameBuildStep --script res://tests/matches.gd
 Invoke-GameBuildStep --export-release Windows

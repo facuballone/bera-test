@@ -13,6 +13,8 @@ var score=preload("res://ui/hud.gd").new()
 var input=Controls.new()
 var cpu=Brain.new()
 var game=B.new()
+var pair=[B.R.FACU,B.R.JOACO]
+var old_pair=[]
 var screen="menu"
 var mode=0
 var level=1
@@ -45,10 +47,19 @@ func select_stage(index):
 		background.visible=background==stage
 
 func pause_match():
+	old_pair=pair.duplicate()
 	old_stage=stage_index
 	old_mode=mode
 	old_level=level
 	screen="pause"
+
+func cycle_fighter(slot,direction):
+	var size=B.R.PEOPLE.size()
+	var choice=posmod(pair[slot]+direction,size)
+	if choice==pair[1-slot]:
+		choice=posmod(choice+direction,size)
+	pair[slot]=choice
+	repaint()
 
 func draw_score():
 	if screen=="play" and arena_view.focus<0 and not help:
@@ -56,6 +67,7 @@ func draw_score():
 
 func repaint():
 	stage.frame(game.tick)
+	arena_view.show_echo(game,screen=="play")
 	score.queue_redraw()
 	arena_view.position=Vector2(sin(game.tick*4+arena_view.shake),cos(arena_view.shake*3))*arena_view.shake
 	arena_view.queue_redraw()
@@ -63,7 +75,7 @@ func repaint():
 
 func start_match():
 	screen="play"
-	game=B.new()
+	game=B.new(pair)
 	cpu=Brain.new()
 	score.trail=[1.0,1.0]
 	frozen=false
@@ -83,7 +95,9 @@ func _input(e):
 		var pt=to_local(e.position)
 		if help:command(KEY_F1)
 		elif arena_view.focus<0 and screen!="play":
-			if Rect2(690,432,540,77).has_point(pt):command(KEY_LEFT if pt.x<960 else KEY_RIGHT)
+			if Rect2(62,886,556,146).has_point(pt):cycle_fighter(0,-1 if pt.x<340 else 1)
+			elif Rect2(1302,886,556,146).has_point(pt):cycle_fighter(1,-1 if pt.x<1580 else 1)
+			elif Rect2(690,432,540,77).has_point(pt):command(KEY_LEFT if pt.x<960 else KEY_RIGHT)
 			elif Rect2(690,515,540,55).has_point(pt):command(KEY_UP)
 			elif Rect2(690,614,540,83).has_point(pt):
 				select_stage(0 if pt.x<960 else 1)
@@ -97,6 +111,9 @@ func _input(e):
 	if e is InputEventKey and e.pressed and not e.echo:
 		k=e.keycode
 	elif e is InputEventJoypadButton and e.pressed:
+		if screen!="play" and not help and arena_view.focus<0 and e.button_index in [JOY_BUTTON_LEFT_SHOULDER,JOY_BUTTON_RIGHT_SHOULDER]:
+			cycle_fighter(0 if e.button_index==JOY_BUTTON_LEFT_SHOULDER else 1,1)
+			return
 		k={JOY_BUTTON_X:KEY_TAB,JOY_BUTTON_START:KEY_ESCAPE,JOY_BUTTON_BACK:KEY_F1,JOY_BUTTON_A:KEY_ENTER,JOY_BUTTON_B:KEY_ESCAPE,JOY_BUTTON_DPAD_LEFT:KEY_LEFT,JOY_BUTTON_DPAD_RIGHT:KEY_RIGHT,JOY_BUTTON_DPAD_UP:KEY_UP,JOY_BUTTON_DPAD_DOWN:KEY_DOWN}.get(e.button_index,0)
 		if screen=="play" and game.phase!="match" and not help and e.button_index==JOY_BUTTON_B:return
 	if k: command(k)
@@ -118,7 +135,7 @@ func command(k):
 	elif arena_view.focus>=0:
 		match k:
 			KEY_UP,KEY_DOWN:
-				arena_view.focus=1-arena_view.focus
+				arena_view.focus=posmod(arena_view.focus+(1 if k==KEY_DOWN else -1),B.R.PEOPLE.size())
 				arena_view.chosen%=arena_view.count_poses()
 			KEY_LEFT,KEY_RIGHT:
 				preview=false
@@ -129,6 +146,8 @@ func command(k):
 			KEY_TAB:speed_index=(speed_index+1)%4
 	elif screen!="play":
 		match k:
+			KEY_A,KEY_D:cycle_fighter(0,-1 if k==KEY_A else 1)
+			KEY_J,KEY_K:cycle_fighter(1,-1 if k==KEY_J else 1)
 			KEY_TAB:select_stage(stage_index+1)
 			KEY_LEFT,KEY_RIGHT:mode=posmod(mode+(1 if k==KEY_RIGHT else -1),3)
 			KEY_UP,KEY_DOWN:level=posmod(level+(1 if k==KEY_UP else -1),3)
@@ -136,6 +155,7 @@ func command(k):
 			KEY_ESCAPE:
 				if screen=="pause":
 					select_stage(old_stage)
+					pair=old_pair.duplicate()
 					mode=old_mode
 					level=old_level
 					screen="play"
@@ -148,6 +168,7 @@ func command(k):
 				else:pause_match()
 			KEY_ENTER,KEY_KP_ENTER:
 				if game.phase=="match":start_match()
+				elif game.phase=="intro":game.skip_arrival()
 			KEY_F2:debug=not debug
 			KEY_F3:frozen=not frozen
 			KEY_F4:
@@ -188,12 +209,12 @@ func _draw():
 		help_screen()
 	elif arena_view.focus>=0:
 		slab(0,0,1920,86,INK)
-		txt("VISOR   /   "+game.p[arena_view.focus].bio.name+"   /   POSE %02d"%(arena_view.chosen+1)+" DE "+str(arena_view.count_poses()),45,58,44,PAPER,0,TITLE)
+		txt("VISOR   /   "+B.R.PEOPLE[arena_view.focus].name+"   /   POSE %02d"%(arena_view.chosen+1)+" DE "+str(arena_view.count_poses()),45,58,44,PAPER,0,TITLE)
 		txt("%.1f×    /    %.1f fps"%[arena_view.zoom,60.0/[24,12,6,3][speed_index]],1870,58,34,GOLD,2)
 		slab(0,980,1920,100,INK)
 		txt("↑ ↓  Luchador     ← →  Pose     Espacio  Reproducir     Tab  Velocidad     + / −  Zoom     F6  Fondo     Esc  Volver",960,1040,32,PAPER,1)
 	elif screen!="play":
-		menu(mode,level,screen=="pause",stage_index)
+		menu(mode,level,screen=="pause",stage_index,pair)
 	else:
 		banner(game)
 		if debug or frozen:

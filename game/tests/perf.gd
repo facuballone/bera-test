@@ -3,7 +3,7 @@ func _init():call_deferred("run")
 
 func run():
 	root.borderless=true
-	root.size=Vector2i(1920,1080)
+	root.size=Vector2i(1280,720) if "--720" in OS.get_cmdline_user_args() else Vector2i(1920,1080)
 	var m=load("res://main.tscn").instantiate()
 	root.add_child(m)
 	m.autopilot=true

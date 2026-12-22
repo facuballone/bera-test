@@ -1,0 +1,287 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+NAHU vs FACU level=0 wins by slot [29, 27] of 60 each. Attempts { "rebaje": 650, "retorno": 202, "pedro": 192, "pedro_alto": 67, "corte": 99 } hits { "rebaje": 0, "retorno": 144, "pedro": 76, "pedro_alto": 26, "corte": 38 }
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+NAHU vs FACU level=1 wins by slot [25, 27] of 60 each. Attempts { "rebaje": 476, "retorno": 217, "pedro": 649, "pedro_alto": 243, "corte": 280 } hits { "rebaje": 0, "retorno": 139, "pedro": 221, "pedro_alto": 81, "corte": 35 }
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+NAHU vs FACU level=2 wins by slot [21, 19] of 60 each. Attempts { "rebaje": 469, "retorno": 235, "pedro": 622, "pedro_alto": 245, "corte": 346 } hits { "rebaje": 0, "retorno": 139, "pedro": 166, "pedro_alto": 62, "corte": 28 }
+NAHU wins vs FACU 148/360
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+NAHU vs JOACO level=0 wins by slot [18, 17] of 60 each. Attempts { "rebaje": 654, "retorno": 181, "pedro": 195, "pedro_alto": 70, "corte": 123 } hits { "rebaje": 0, "retorno": 152, "pedro": 93, "pedro_alto": 38, "corte": 43 }
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+NAHU vs JOACO level=1 wins by slot [12, 15] of 60 each. Attempts { "rebaje": 577, "retorno": 223, "pedro": 642, "pedro_alto": 239, "corte": 370 } hits { "rebaje": 0, "retorno": 144, "pedro": 236, "pedro_alto": 114, "corte": 84 }
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+NAHU vs JOACO level=2 wins by slot [1, 2] of 60 each. Attempts { "rebaje": 461, "retorno": 197, "pedro": 416, "pedro_alto": 176, "corte": 372 } hits { "rebaje": 0, "retorno": 90, "pedro": 103, "pedro_alto": 42, "corte": 65 }
+NAHU wins vs JOACO 65/360
+NAHU vs ARI level=0 wins by slot [15, 15] of 60 each. Attempts { "rebaje": 732, "retorno": 210, "pedro": 181, "pedro_alto": 42, "corte": 73 } hits { "rebaje": 0, "retorno": 175, "pedro": 88, "pedro_alto": 19, "corte": 6 }
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid access to property or key of type 'String' on a base object of type 'Dictionary'.
+   at: boot_height (res://core/nahu.gd:54)
+   GDScript backtrace (most recent call first):
+       [0] boot_height (res://core/nahu.gd:54)
+       [1] resolve (res://core/battle.gd:460)
+       [2] step (res://core/battle.gd:160)
+       [3] _init (res://tests/ari_balance.gd:22)
+SCRIPT ERROR: Invalid operands 'float' and 'Nil' in operator '+'.
+   at: resolve (res://core/battle.gd:461)
+   GDScript backtrace (most recent call first):
+       [0] resolve (res://core/battle.gd:461)
+       [1] step (res://core/battle.gd:160)
+       [2] _init (res://tests/ari_balance.gd:22)
+NAHU vs ARI level=1 wins by slot [16, 17] of 60 each. Attempts { "rebaje": 652, "retorno": 254, "pedro": 583, "pedro_alto": 224, "corte": 185 } hits { "rebaje": 0, "retorno": 194, "pedro": 157, "pedro_alto": 97, "corte": 8 }
+NAHU vs ARI level=2 wins by slot [13, 10] of 60 each. Attempts { "rebaje": 564, "retorno": 280, "pedro": 541, "pedro_alto": 201, "corte": 254 } hits { "rebaje": 0, "retorno": 200, "pedro": 151, "pedro_alto": 32, "corte": 12 }
+NAHU wins vs ARI 86/360

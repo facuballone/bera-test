@@ -1,9 +1,6 @@
-extends "res://ui/ink.gd"
-const P=preload("res://ui/poses.gd")
-var sprites=[[],[]]
+extends "res://ui/nahu_fx.gd"
 var fx=[]
 var shake=0
-var glow_tex:GradientTexture2D
 var focus=-1
 var chosen=0
 var zoom=1.0
@@ -11,8 +8,20 @@ var zoom=1.0
 func count_poses():
 	return P.H[focus].size()
 
+func show_echo(g,show_fight):
+	var snapshot=g.echo
+	var opacity=1.0
+	if snapshot.is_empty():
+		for e in fx:
+			if e.kind=="echo" and e.age<6:
+				snapshot=e.pose
+				opacity=1.0-e.age/6.0
+	update_replica(g,show_fight and focus<0,snapshot,opacity)
+
 func _ready():
-	for i in 2:
+	setup_replica()
+	for i in R.PEOPLE.size():
+		sprites.append([])
 		for j in P.H[i].size():
 			sprites[i].append(load("res://art/%d_%d.png"%[i,j]))
 	glow_tex=GradientTexture2D.new()
@@ -33,11 +42,8 @@ func update_fx(g):
 	for e in g.events:
 		e.age=0
 		fx.append(e)
-		if e.kind in ["heavy","error","upper","shoulder"]:shake=8
-		if e.kind=="hit":shake=4
-
-func glow(pos,r,c):
-	draw_texture_rect(glow_tex,Rect2(pos-Vector2.ONE*r,Vector2.ONE*r*2),false,c)
+		if e.kind in ["heavy","magnet","upper","shoulder","salame","corte","pedro_alto"]:shake=8
+		if e.kind in ["hit","dash","headbang","wave_hit","retorno","pedro"]:shake=4
 
 func orb(pos,r,t,opening=0.0):
 	glow(pos,r*2.4,Color("ffc330aa"))
@@ -72,30 +78,13 @@ func orb(pos,r,t,opening=0.0):
 		ring(pos,r*(opening+.4),PAPER,6)
 		glow(pos,185*opening,CYAN)
 
-func ray(pos,dir,t):
-	glow(pos,146,Color("ff083ace"))
-	draw_set_transform(pos,0,Vector2(dir,1))
-	for i in range(12):
-		var u=fposmod(i*83+t*13,249)
-		var y=sin(i*17.3)*43
-		slab(-u-26,y,22+i*3,3+i%5,RED if i%3 else PAPER,5)
-	for i in range(3):
-		var n=3-i
-		var pts=PackedVector2Array([Vector2(44,0),Vector2(3,-n*12),Vector2(-220,0),Vector2(3,n*12)])
-		draw_colored_polygon(pts,[Color("c80038"),RED,PAPER][i])
-	for i in 2:
-		var pts=PackedVector2Array()
-		for j in 9:
-			pts.append(Vector2(30-j*28,(1-2*i)*(9+sin(t*.7+j*129)*15)))
-		draw_polyline(pts,PAPER,2,true)
-	draw_set_transform(Vector2.ZERO)
-
 func sprite(f,idx,pos,factor=1.0,tint=Color.WHITE):
-	var tex=sprites[f.id][idx]
-	var h=f.bio.height*P.H[f.id][idx]*factor
+	var tex=sprites[f.kind][idx]
+	var h=f.bio.height*P.H[f.kind][idx]*factor
 	var w=tex.get_width()*h/tex.get_height()
-	var x=-w*P.ANCHOR[f.id][idx]
-	if idx in [16,39,40,41]:pos.x=clampf(pos.x,w/2,1920-w/2)
+	var x=-w*P.ANCHOR[f.kind][idx]
+	var grounded=idx in [20,21,22,23] if f.kind in [R.ARI,R.NAHU] else idx in [16,39,40,41]
+	if grounded:pos.x=clampf(pos.x,w/2,1920-w/2)
 	draw_set_transform(pos,0,Vector2(f.face,1))
 	draw_texture_rect(tex,Rect2(x,-h,w,h),false,tint)
 	draw_set_transform(Vector2.ZERO)
@@ -104,12 +93,23 @@ func fighter(f,t):
 	var idx=P.index(f,t)
 	var pos=Vector2(f.x,FLOOR_Y-f.y)
 	if f.state=="caught":return
-	if idx==49:
+	if f.kind==R.NAHU:
+		pos=rider_pos(f,t)
+		rider_background(f,pos,idx,t)
+		sprite(f,idx,pos,1,Color(1.95,1.85,1.75) if f.flash>2 else Color.WHITE)
+		rider_detail(f,pos,idx,t)
+		return
+	if f.kind==R.ARI:
+		ari_fx(f,pos,idx,t)
+	if f.move=="dash":
+		if glitch(f,pos,idx,t):return
+		if idx==52:elbow_trace(pos,f.face,f.age-f.book.dash.start)
+	if f.kind==1 and idx==49:
 		var origin=pos+Vector2(0,-292)
 		glow(origin,385,Color("ffae2475"))
 		for j in 3:
 			ring(origin,253+j*12,Color("ffc552c5"),4,t*.06+j*TAU/3,1.36)
-	if idx in [50,51,52]:
+	if f.kind==1 and idx in [50,51,52]:
 		glow(pos-Vector2(0,275),427,Color("ffb528c0"))
 		for j in 9:
 			var pt=pos+Vector2(-f.face*(54+j*14),-130-j*39)
@@ -118,60 +118,46 @@ func fighter(f,t):
 		var foot=pos+Vector2(f.face*(38 if idx==43 else 83),-61)
 		draw_set_transform(foot,0,Vector2(f.face,.23))
 		for k in 3:
-			ring(Vector2.ZERO,(253 if idx==43 else 291)-k*21,Color(ACCENT[f.id],.69-k*.13),7-k,-.38,1.82)
+			ring(Vector2.ZERO,(253 if idx==43 else 291)-k*21,Color(ACCENT[f.kind],.69-k*.13),7-k,-.38,1.82)
 		draw_set_transform(Vector2.ZERO)
 	if idx in [46,47] and f.age<=f.book.upper.start+10:
 		draw_set_transform(pos+Vector2(-f.face*89,-439),0,Vector2(f.face,1))
 		for k in 3:
-			ring(Vector2.ZERO,289-k*17,Color(ACCENT[f.id],.83-k*.20),9-k*2,-.69 if idx==47 else .11,1.3)
+			ring(Vector2.ZERO,289-k*17,Color(ACCENT[f.kind],.83-k*.20),9-k*2,-.69 if idx==47 else .11,1.3)
 		draw_set_transform(Vector2.ZERO)
-	if f.state=="attack" and f.move in ["ray","error","ball","boost","drink"]:
+	if f.state=="attack" and f.move in ["ball","overclock","drink"]:
 		var r=float(f.age)/f.book[f.move].start
 		if r<=1.1:
 			var origin=pos+Vector2(0,-300)
-			glow(origin,395,Color(ACCENT[f.id],r*.7))
+			glow(origin,395,Color(ACCENT[f.kind],r*.7))
 			for i in 9:
 				var u=Vector2.from_angle(t*.025+i*TAU/9)
 				var point=origin+u*(355-r*150)
-				draw_line(point,point-u*40,Color(ACCENT[f.id],r),4)
-			if f.move=="error":
-				txt("404",pos.x,292,83,RED,1,TITLE)
+				draw_line(point,point-u*40,Color(ACCENT[f.kind],r),4)
 	if f.buff:
-		glow(pos-Vector2(0,257),380,Color(ACCENT[f.id],.43))
+		glow(pos-Vector2(0,257),380,Color(ACCENT[f.kind],.43))
 		for i in 11:
 			var y=fposmod(i*73+4*t,560)
-			var x=sin(i*27+t*.04)*(173+f.id*35)
-			slab(pos.x+x,pos.y-y,5,14,ACCENT[f.id],4)
-	if f.state=="error":
-		sprite(f,idx,pos+Vector2(12*sin(t*2),0),1.0,CYAN)
-		sprite(f,idx,pos+Vector2(-10,0),1.0,RED)
-	if idx in [8,10,11,13] and f.age<25:
+			var x=sin(i*27+t*.04)*(173+f.kind*35)
+			slab(pos.x+x,pos.y-y,5,14,ACCENT[f.kind],4)
+	if f.kind!=R.ARI and idx in [8,10,11,13] and f.age<25:
 		var tip=pos+Vector2(f.face*300,-350 if idx in [8,11] else -210)
 		for i in 4:
 			var a=tip-Vector2(f.face*20,15*i)
-			draw_line(a,a+Vector2(-f.face*(110+i*28),30+i*3),Color(ACCENT[f.id],.8),5-i,true)
+			draw_line(a,a+Vector2(-f.face*(110+i*28),30+i*3),Color(ACCENT[f.kind],.8),5-i,true)
 	sprite(f,idx,pos,1,Color(1.95,1.85,1.75) if f.flash>2 else Color.WHITE)
-	if idx==49:
+	if f.kind==1 and idx==49:
 		var x=clampf(f.x,145,1775)
 		slab(x-133,222,260,47,INK,10)
 		txt("PACIENCIA",x,258,35,GOLD,1,TITLE)
 		slab(x-133,270,260*(1.0-(f.age-f.book.patience.start)/float(f.book.patience.active)),6,GOLD)
-	if idx==52:
+	if f.kind==1 and idx==52:
 		glow(pos+Vector2(f.face*211,-315),128,Color("ffb935bf"))
-	if f.state=="error":
-		for j in 14:
-			slab(pos.x+sin(t*.48+j*34)*145-42,pos.y-30-fposmod(j*87+5*t,484),38+j*6,3+j%7,RED if j%2 else CYAN)
-		slab(pos.x-117,291,234,48,INK,9)
-		txt("ERROR 404   %.1f"%(f.lock/60.0),pos.x,328,36,RED,1,TITLE)
-	if f.id==0 and f.buff:
-		var hands={45:[-49,247,166,301],46:[-63,282,205,412],47:[-26,269,261,598],0:[-37,405,132,418],1:[41,388,136,436],7:[-28,410,299,449],8:[70,405,339,413],19:[-35,419,248,441],21:[-154,316,169,311],24:[-35,408,112,400],25:[4,375,123,398],4:[59,431,90,463],6:[-95,455,147,316],23:[335,388,342,329],18:[-111,289,-91,274]}
-		if idx in hands:
-			var coords=hands[idx]
-			for j in [0,2]:
-				var pt=pos+Vector2(f.face*coords[j],-coords[j+1])
-				glow(pt,85,Color("ff002cc0"))
-				ring(pt,32,RED,4,t*.2+j,4)
-	if f.id==1 and idx in [0,1,24,25,18,19,22]:
+	if f.kind==0:
+		if f.buff:circuits(pos,idx,f.face,t)
+		if f.move=="overclock" and not f.buff:watch_charge(pos,f,t)
+		if f.move=="magnet":gauntlet(pos,f,t,idx)
+	if f.kind==1 and idx in [0,1,24,25,18,19,22]:
 		var pt=pos+Vector2(f.face*(110 if idx!=19 else -73),-435)
 		for i in 4:
 			var v=Vector2.from_angle(t*.045+i*1.57)
@@ -180,20 +166,44 @@ func fighter(f,t):
 func impact(e):
 	var r=e.age/18.0
 	var pos=Vector2(e.x,FLOOR_Y-e.y)
-	var col=CYAN if e.kind in ["block","catch","ball"] else ACCENT[e.id]
-	if e.kind in ["ray","ball"] and e.y==450:
+	var col=CYAN if e.kind in ["block","catch","ball"] else ACCENT[e.fighter]
+	if e.kind=="riff":
+		ring(pos,32+r*138,Color(VIOLET,1-r),6)
+		return
+	if e.kind=="grab":
+		for i in [-1,1]:ring(pos,50-r*32,Color(PAPER,1-r),5,i*PI*.5-.75,1.5)
+		return
+	if e.kind=="echo":
+		glow(pos,135*(1-r),Color("ff113fac"))
+		for j in 24:
+			var v=Vector2.from_angle(j*2.4)
+			var pt=pos+v*(22+155*r)*(1.0-j%4*.12)
+			var size=(8+j%5*3)*(1-r)
+			slab(pt.x,pt.y,size,size,Color(RED if j%3 else PAPER,1-r))
+		return
+	if e.kind=="ball" and e.y==450:
 		ring(pos,32+r*71,Color(col,1-r),4)
 		return
 	if e.kind=="dust":
 		for j in 6:
 			draw_circle(pos+Vector2((j-2.5)*63*r,-r*(j%3)*24),24*r,Color(PAPER,.4*(1-r)))
 		return
-	var size=228 if e.kind in ["heavy","power","ball","error","upper","shoulder","counter"] else 133
+	var size=228 if e.kind in ["heavy","drink","ball","magnet","upper","shoulder","counter","salame","wave_hit","corte","retorno"] else 133
+	if e.kind=="pedro_alto":
+		size=112
+		for i in 3:ring(pos,32+78*r+i*16,Color(LIME,1-r),4)
+	if e.kind=="corte":
+		for j in 12:
+			var pt=pos+Vector2.from_angle(j*TAU/12.0+e.x*.01)*(24+242*r)
+			draw_line(pt,pt-Vector2(61,92)*(1-r),Color(LIME if j%3 else PAPER,1-r),6,true)
 	if e.kind=="counter":
 		col=GOLD
 		var x=clampf(pos.x,155,1765)
 		txt("¡BASTA!",x,pos.y-143,68,INK,1,TITLE)
 		txt("¡BASTA!",x-4,pos.y-149,68,GOLD,1,TITLE)
+	if e.kind=="headbang":
+		size=105
+		ring(pos,32+107*r,Color(VIOLET,1-r),5)
 	if e.kind in ["sweep","reap"]:
 		draw_set_transform(pos,0,Vector2(1,.35))
 		ring(Vector2.ZERO,40+r*241,Color(PAPER,1-r),8*(1-r))
@@ -210,33 +220,36 @@ func impact(e):
 
 func scene(g,debug):
 	var t=g.tick
-	if get_parent().screen=="menu" and focus<0:
-		for f in g.p:
-			var point=Vector2(346+f.id*1228,FLOOR_Y)
+	if get_parent().screen!="play" and focus<0:
+		for i in 2:
+			var point=Vector2(340+i*1240,FLOOR_Y)
 			draw_set_transform(point,0,Vector2(1,.14))
 			draw_circle(Vector2.ZERO,209,Color("050912a8"))
 			draw_set_transform(Vector2.ZERO)
-			var clone=f.duplicate()
-			clone.face=1-2*f.id
-			sprite(clone,[0,24,25,1,25,24][int(t/10)%6],point,1.13)
+			var kind=get_parent().pair[i]
+			var pose=[0,24,25,1,25,24][int(t/10)%6] if kind!=R.ARI else 42
+			if kind==R.NAHU:pose=54
+			sprite({"kind":kind,"face":1-2*i,"bio":R.PEOPLE[kind]},pose,point,1.13)
 		return
-	
 	if focus>=0:
-		var f=g.p[focus]
-		sprite(f,chosen,Vector2(960,914),zoom)
+		sprite({"kind":focus,"face":1,"bio":R.PEOPLE[focus]},chosen,Vector2(960,914),zoom)
 		return
 	for f in g.p:
 		var pos=Vector2(f.x,FLOOR_Y-3)
+		if f.state=="arrival":pos.x=rider_pos(f,t).x
 		draw_set_transform(pos,0,Vector2(1,.13))
 		for k in 5:
 			draw_circle(Vector2.ZERO,224-k*23,Color(0.015,.025,.062,.26*(1-f.y/600)))
 		draw_set_transform(Vector2.ZERO)
-	var first=1 if g.p[0].state in ["attack","capture"] else 0
+	var first=1 if g.p[0].state in ["attack","capture","clinch"] else 0
+	for e in fx:
+		if e.kind=="overclock":
+			overclock_pulse(Vector2(e.x,FLOOR_Y-e.y),e.age/18.0)
 	fighter(g.p[first],t)
 	fighter(g.p[1-first],t)
 	for s in g.shots:
 		var pt=Vector2(s.x,FLOOR_Y-s.y)
-		if s.move=="ray":ray(pt,s.face,t)
+		if s.move=="riff":wave(pt,s.face,t)
 		else:orb(pt,41,t)
 	if not g.cage.is_empty():
 		var c=g.cage
@@ -247,10 +260,11 @@ func scene(g,debug):
 		orb(pt,55+20*r,t,clampf((c.age-78)/8.0,0,1))
 		if c.age>=81:
 			var exit_r=(c.age-80)*.16
-			sprite(g.p[0],14,pt+Vector2(0,exit_r*126),exit_r,Color(1.3,1.7,1.7,exit_r))
+			sprite(g.p[1-c.id],18 if g.p[1-c.id].kind in [R.ARI,R.NAHU] else 14,pt+Vector2(0,exit_r*126),exit_r,Color(1.3,1.7,1.7,exit_r))
 		if c.age<22:
-			sprite(g.p[0],14,pt+Vector2(0,(265-c.from)*(1-r)+44*r),1-.84*r,Color(1,1,1,1-smoothstep(18,22,c.age)))
-	for e in fx:impact(e)
+			sprite(g.p[1-c.id],18 if g.p[1-c.id].kind in [R.ARI,R.NAHU] else 14,pt+Vector2(0,(265-c.from)*(1-r)+44*r),1-.84*r,Color(1,1,1,1-smoothstep(18,22,c.age)))
+	for e in fx:
+		if e.kind!="overclock":impact(e)
 	if debug:
 		for f in g.p:
 			box(g.hurt_box(f),CYAN)

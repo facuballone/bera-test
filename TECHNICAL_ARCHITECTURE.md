@@ -13,14 +13,18 @@ Godot 4.5.1 estándar, GDScript, renderizador Compatibility y ventana inicial de
 | core/battle.gd | Estado, movimiento, cajas, contacto, costes, poderes, proyectiles y resultados |
 | ui/poses.gd | Selección de dibujo por estado, anclas y escalas |
 | ui/ring.gd | Dibujos de combatientes, partículas, esfera, destellos y cajas de inspección |
+| ui/tech.gd y echo.gdshader | Guante de Facu, fragmentación del cruce, circuitos y réplica de la pose de contacto |
+| ui/ari_fx.gd | Onda de guitarra, trazos de carrera y golpe, ritmo de los cabezazos y arco de Salamazo |
 | ui/hud.gd e ink.gd | Marcador, menús, mapa de controles y primitivas visuales |
 | stages/training.gd y mat.gdshader | Práctica, con cámara fija |
 | stages/ranelagh.gd, ranelagh.png y sunset.gdshader | Paso a nivel ilustrado, hojas, luz y profundidad |
 | tests | Regresiones de lógica, entradas, partidas, capturas y rendimiento |
 
-Battle.step recibe dos máscaras y devuelve el estado observable en p, shots, cage y events. El motor no lee el teclado ni consume el tiempo de renderizado. Los impactos simultáneos se recogen antes de aplicar daño. La simulación conserva distancias en unidades de pantalla y alturas positivas sobre el suelo. El render invierte Y. La fase de presentación consume eventos sin decidir el resultado.
+Battle.step recibe dos máscaras y devuelve el estado observable en p, shots, cage, echo y events. El motor no lee el teclado ni consume el tiempo de renderizado. Los impactos simultáneos se recogen antes de aplicar daño. La simulación conserva distancias en unidades de pantalla y alturas positivas sobre el suelo. El render invierte Y. La fase de presentación consume eventos sin decidir el resultado.
 
-Para otro escenario, ampliar STAGES en main.gd y los botones del menú. Cada fondo implementa change() para el contraste y frame(tick) para la animación del fondo. El índice 0 es Ranelagh y el 1 es Práctica. El selector en pausa permite previsualizar y volver al escenario anterior. Mantener los límites en el simulador. Para nuevos luchadores, separar identidad de personaje e índice de jugador antes de crecer la plantilla. Hoy hay dos puestos fijos, algunos gestos y habilidades dependen del id y la selección cambia quién maneja cada lado. El catálogo permite editar tiempos sin cambiar el render. Una mecánica nueva requiere código. El audio queda para otra etapa.
+Para otro escenario, ampliar STAGES en main.gd y los botones del menú. Cada fondo implementa change() para el contraste y frame(tick) para la animación del fondo. El índice 0 es Ranelagh y el 1 es Práctica. El selector en pausa permite previsualizar y volver al escenario anterior. Mantener los límites en el simulador.
+
+El selector usa `pair` y cada partida conserva su copia en `lineup`. El puesto `f.id` vale 0 o 1 y determina entradas, eventos y marcador. El personaje `f.kind` determina estadísticas, poses y poderes. Facu vale 0, Joaco 1 y Ari 2. La CPU decide por puesto y consulta las habilidades del personaje. El catálogo permite editar tiempos sin cambiar el render. El audio queda para otra etapa.
 
 ## Herramientas locales
 
@@ -32,9 +36,12 @@ $g = ".\tools\Godot_v4.5.1-stable_win64_console.exe"
 & $g --path game --headless --script res://tests/suite.gd -- --long
 & $g --path game --headless --script res://tests/suite.gd -- --long --baseline
 & $g --path game --headless --script res://tests/low.gd
+& $g --path game --headless --script res://tests/tech.gd
+& $g --path game --headless --script res://tests/ari.gd
+& $g --path game --headless --script res://tests/ari_balance.gd -- --long
 & $g --path game --headless --script res://tests/input.gd
 & $g --path game --headless --script res://tests/matches.gd
-& $g --path game --script res://tests/photos.gd
+& $g --path game --script res://tests/photos.gd -- --tech-only
 & $g --path game --disable-vsync --script res://tests/perf.gd
 ```
 

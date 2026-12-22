@@ -1,5 +1,5 @@
-A MANO LIMPIA   /   FACU VS. JOACO
-Versión de prueba 3 · Barridas y ganchos para Windows x64
+A MANO LIMPIA   /   FACU · JOACO · ARI
+Versión de prueba 5 · Ari, el Ricotero · Windows x64
 
 Abrí A Mano Limpia.exe. No requiere instalación ni conexión.
 Elegí el modo con izquierda y derecha y la dificultad con arriba y abajo.
@@ -9,8 +9,10 @@ y Esc cancela la selección y sigue la pelea anterior.
 Enter para pelear o pedir revancha. Esc para pausar.
 F1 muestra controles. F11 cambia pantalla completa. F5 reinicia.
 
-Contra CPU usás las teclas de J1 tanto con Facu como con Joaco.
-En dos jugadores, J1 controla a Facu y J2 a Joaco.
+En el menú, A/D o LB cambian al de la izquierda y J/K o RB al de la derecha.
+También podés hacer clic en los nombres. No se repite luchador.
+Para arrancar con Ari contra Joaco, pulsá D y después Enter.
+Contra la CPU siempre usás J1. En local, J1 a la izquierda y J2 a la derecha.
 
                                J1          J2            Mando
 Movimiento                     A D         Flechas       Stick o cruceta
@@ -18,12 +20,31 @@ Saltar y agacharse             W S         Arriba abajo  Arriba abajo
 Guardia                        Espacio     Shift         LB
 Puños ligero y fuerte          F G         J K           X Y
 Patadas ligera y fuerte        V B         N M           A B
-Rayo o Captura                 Q           U             RB
-Sobrecarga o Trago             E           I             LT
-Error 404 o Paciencia          R           O             RT
+Puño EM / Captura / Riff       Q           U             RB
+Dash / Trago / Headbanging     E           I             LT
+Overclock / Paciencia / Salame R           O             RT
 Barrida corta y larga          S + V/B     Abajo + N/M   Abajo + A/B
 Gancho ascendente              S + G       Abajo + K     Abajo + Y
 Guardia baja                   S + Espacio Abajo + Shift Abajo + LB
+
+Especiales de Ari
+Q / RB   Riff infernal (25). Una onda violeta sale de la guitarra.
+E / LT   Headbanging (36). Tres cabezazos de cerca. Rompe la guardia alta.
+         Saltá o agachate para esquivarlo.
+R / RT   Salamazo (45). Un salame gigante que lanza al rival por el aire.
+Mantené avance para correr. Probá F, V, E o F, V, G, R. Pulsá cada botón
+cuando conecte el golpe anterior. En el aire, Ari patea con ambos pies.
+
+Especiales de Facu
+Q / RB   Puño electromagnético (25). A media distancia empuja y derriba.
+E / LT   Glitch Dash (32). Atravesá al rival y conectá un codazo. Si está
+         contra la pared y no hay lugar detrás, atacás de frente.
+R / RT   Overclock (40). Por 5 segundos, cada golpe que entra se repite
+         con un 30 % del daño. No se repiten los golpes bloqueados.
+
+Para combinar los tres, llená la energía y activá R. Esperá a que Facu vuelva
+a la guardia y pulsá E. Al conectar cada golpe original, seguí con F, V, G y Q.
+Si enfrentás a Facu, mantené la guardia al ver que se desarma en píxeles.
 
 Las barridas derriban. Saltá o bloqueá abajo para evitarlas. El gancho levanta
 al rival y puede interceptar un salto. La cámara se mantiene fija.

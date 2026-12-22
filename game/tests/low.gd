@@ -105,7 +105,7 @@ func _init():
 		play(1,0,2048)
 		play(54)
 		check(g.p[1].hp==1110 and g.p[0].hp==880,"counter started during cross")
-		for hit in [136,264,512,2048]:
+		for hit in [136,264,512,1024]:
 			setup(256,side)
 			play(34,hit,2048)
 			check(g.p[1].hp<1110 and g.p[0].hp==1000,"counter bypass "+str(hit))

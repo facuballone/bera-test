@@ -1,4 +1,30 @@
-# Estado de desarrollo · 21 de diciembre de 2026
+# Estado de desarrollo · 22 de diciembre de 2026
+
+## Nahu jugable en el repositorio
+
+Nahu ya está en el selector con Rebaje, ¿Qué pasó, Pedro?, Al corte y el gesto de acelerar. El [README](README.md#especiales-de-nahu) incluye los controles. El ZIP v5 corresponde a la etapa anterior.
+
+En una copia limpia con Godot 4.5.1 se verificaron la importación y el arranque sin interfaz. Pasaron las pruebas suite, low, tech, ari, nahu, input y matches. Las de Nahu completaron 1644 verificaciones sin fallos.
+
+### Diseño inicial de Nahu
+
+[Nahu · ¿Qué pasó, Pedro?](characters/Nahu/aprobado.png) · [Dirección visual](characters/Nahu/README.md). Se aprobó el rostro de la versión 3 y el vestuario de moto deportiva de la versión 4. La copia aprobada se cotejó con el póster v4 mediante SHA-256. Se prepararon [tres propuestas de combate](characters/Nahu/combate.md) antes de implementar al personaje.
+
+## Versión 5 · Ari, el Ricotero
+
+[Selector](capturas/55-selector-ari.png) · [Riff](capturas/57-riff.png) · [Headbanging](capturas/60-headbanging.png) · [Salamazo](capturas/63-salamazo.png) · [Voladora](capturas/66-voladora.png)
+
+Ari mide 1,80 m y tiene 43 poses, carrera, zancadas, rodillazo, voladora a dos pies y tres especiales. Los dos puestos se eligen por separado entre los tres personajes. El selector, las entradas, la CPU, los efectos y el visor usan la identidad del luchador independientemente del lado. Esc en pausa revierte cambios y Enter inicia la nueva pelea.
+
+- En Godot 4.5.1 pasaron 88 comprobaciones generales, 410 de ataques bajos y poses, 288 de Facu, 814 de Ari y 39 de entradas. Las 36 partidas de integración terminaron y reiniciaron la revancha con la pareja correcta. Cubren las seis parejas ordenadas, ambos escenarios y los tres modos. Los controles de mando se probaron con eventos simulados. No había mandos físicos conectados.
+- [Balance de CPU](pruebas/v5-salto.txt). Ari ganó 174 de 360 partidas contra Facu y 202 de 360 contra Joaco. Faltan partidas humanas para valorar el ritmo y la dificultad de los agarres.
+- [Verificación del paquete](pruebas/v5-hashes.txt). Tanto el ejecutable de Windows como la copia extraída del ZIP cargaron las 154 imágenes del plantel y cerraron con código 0 tras 120 cuadros sin ventana. Los cinco archivos extraídos coincidieron por SHA-256. El ZIP incluye el ejecutable, los controles y tres archivos de licencias. El juego todavía no tiene audio.
+
+## Versión 4 · Facu
+
+[Video](capturas/Facu-v4.mp4) · [Integración](pruebas/v4-integracion.txt) · [Balance](pruebas/v4-final.txt) · [Paquete](pruebas/v4-hashes.txt)
+
+Facu recibió Puño electromagnético, Glitch Dash y Overclock, seis poses nuevas y efectos de desplazamiento y réplica. Con la energía llena, la secuencia probada de Overclock, Glitch Dash, F, V, G y Q permite diez impactos. En el último ensayo automatizado ganó 177 de 360 partidas frente a Joaco.
 
 ## Versión 3 · Barridas, ganchos y Paciencia
 

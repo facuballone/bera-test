@@ -8,7 +8,9 @@ const CYAN=Color("45ede5")
 const INK=Color("0e121e")
 const SOFT=Color("b5cad7")
 const FLOOR_Y=877
-const ACCENT=[RED,GOLD]
+const VIOLET=Color("c181ff")
+const LIME=Color("c5f73d")
+const ACCENT=[RED,GOLD,VIOLET,LIME]
 
 func txt(s,x,y,size,c=PAPER,align=0,font=FONT):
 	var w=font.get_string_size(str(s),HORIZONTAL_ALIGNMENT_LEFT,-1,size).x

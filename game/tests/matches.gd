@@ -14,7 +14,13 @@ func translate(m,slot,bits,prev):
 func run():
 	var m=load("res://main.tscn").instantiate()
 	root.add_child(m)
-	for index in 6:
+	var pairs=[]
+	for left in m.B.R.PEOPLE.size():
+		for right in m.B.R.PEOPLE.size():
+			if left!=right:pairs.append([left,right])
+	for n in pairs.size()*6:
+		var index=n%6
+		m.pair=pairs[n/6].duplicate()
 		var mode=index%3
 		m.select_stage(index/3)
 		m.mode=mode
@@ -30,12 +36,12 @@ func run():
 			m.advance()
 			if m.game.phase=="match":break
 		for slot in 2:translate(m,slot,0,prior[slot])
-		print("stage=",m.stage_index," mode=",mode," phase=",m.game.phase," wins=",m.game.wins," rounds=",m.game.round_no)
+		print("pair=",m.pair," stage=",m.stage_index," mode=",mode," phase=",m.game.phase," wins=",m.game.wins," rounds=",m.game.round_no)
 		if m.game.phase!="match" or m.game.wins.max()!=2:
 			quit(1)
 			return
 		m.command(KEY_ENTER)
-		if m.stage_index!=index/3 or m.game.phase!="intro" or m.game.wins!=[0,0] or m.game.round_no!=1:
+		if m.game.lineup!=pairs[n/6] or m.stage_index!=index/3 or m.game.phase!="intro" or m.game.wins!=[0,0] or m.game.round_no!=1:
 			quit(1)
 			return
 		print("rematch OK")
